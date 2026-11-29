@@ -1,0 +1,239 @@
+:root {
+  --wb-bg: #E6E5E0;
+  --wb-bar: rgba(242, 241, 237, 0.92);
+  --wb-ink: #1C1B19;
+  --wb-mut: #646159;
+  --wb-line: rgba(28, 27, 25, 0.14);
+  --wb-chip: #FFFFFF;
+  --wb-ok: #2D6A4F;
+  --wb-ok-bg: rgba(45, 106, 79, 0.11);
+  --wb-accent: #D6491E;
+  --wb-card: #F4F3EF;
+}
+
+[data-theme="dark"] {
+  --wb-bg: #141413;
+  --wb-bar: rgba(24, 24, 22, 0.92);
+  --wb-ink: #F2F0EA;
+  --wb-mut: #A3A096;
+  --wb-line: rgba(242, 240, 234, 0.14);
+  --wb-chip: #20201E;
+  --wb-ok: #6FCF97;
+  --wb-ok-bg: rgba(111, 207, 151, 0.14);
+  --wb-accent: #FF6B3D;
+  --wb-card: #1D1D1B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--wb-bg);
+  color: var(--wb-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lf-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: var(--wb-bar);
+  border-bottom: 1px solid var(--wb-line);
+  backdrop-filter: blur(10px);
+}
+
+.lf-left, .lf-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-chip);
+  color: var(--wb-ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s ease;
+}
+
+.lf-back:hover {
+  border-color: var(--wb-ink);
+}
+
+.lf-brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  color: var(--wb-ink);
+}
+
+.lf-offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--wb-ok-bg);
+  color: var(--wb-ok);
+  border: 1px solid currentColor;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.lf-offline-pill.is-pending {
+  background: rgba(214, 73, 30, 0.12);
+  color: var(--wb-accent);
+}
+
+.lf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-chip);
+  color: var(--wb-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lf-btn:hover {
+  border-color: var(--wb-ink);
+}
+
+.lf-btn.accent {
+  border-color: var(--wb-accent);
+  color: var(--wb-accent);
+}
+
+.lf-banner {
+  max-width: 1220px;
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 0 20px;
+}
+
+.lf-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-card);
+  font-size: 12px;
+  color: var(--wb-mut);
+  line-height: 1.5;
+}
+
+.lf-banner-inner strong {
+  color: var(--wb-ink);
+}
+
+.lf-main {
+  flex: 1 1 auto;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.lf-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 12, 11, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lf-modal {
+  width: min(440px, 100%);
+  border-radius: 10px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-card);
+  color: var(--wb-ink);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+.lf-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lf-qr {
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px;
+}
+
+.lf-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--wb-chip);
+  border: 1px solid var(--wb-line);
+  word-break: break-all;
+}
+
+.lf-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--wb-ink);
+  color: var(--wb-bg);
+  font-size: 12.5px;
+  font-weight: 600;
+}

@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Verify Local-First Engine & Dist Hygiene
+        run: npm run test:local
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

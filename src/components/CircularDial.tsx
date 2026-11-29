@@ -1,6 +1,6 @@
 import { ArrowDown, Copy, Plus, QrCode, Terminal, X } from 'lucide-react';
 import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
-import { FormationId, LINKS, Lang, SITE_COPY } from '../config/fintaxConfig';
+import { FormationId, LINKS, Lang, SITE_COPY, Theme } from '../config/fintaxConfig';
 import { LensLayout } from '../webgl/formations';
 import { ChapterLensContent } from './ChapterLensContent';
 import { MorphWord } from './MorphWord';
@@ -13,6 +13,7 @@ interface CircularDialProps {
   stage: LensLayout['stage'];
   chapterIndex: number;
   lang: Lang;
+  theme: Theme;
   expanded: boolean;
   onToggleExpand: () => void;
   onScrollToCta: () => void;
@@ -32,6 +33,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
     stage,
     chapterIndex,
     lang,
+    theme,
     expanded,
     onToggleExpand,
     onScrollToCta,
@@ -149,7 +151,14 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
               </h1>
               <p className="hero-sub">{copy.heroDesc}</p>
               <div className="hero-actions">
-                <button type="button" className="glass-btn primary" onClick={onScrollToCta}>
+                <a
+                  href={`./workbench.html?lang=${lang}&theme=${theme}`}
+                  className="glass-btn primary"
+                  style={{ textDecoration: 'none' }}
+                >
+                  {lang === 'zh' ? '免安装离线对账' : 'Launch Web App'}
+                </a>
+                <button type="button" className="glass-btn" onClick={onScrollToCta}>
                   {copy.heroCta}
                 </button>
                 <button

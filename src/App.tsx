@@ -18,11 +18,24 @@ import {
   Theme,
   assetUrl,
 } from './config/fintaxConfig';
-import { LensLayout } from './webgl/formations';
+import { LensLayout, computeLensLayout } from './webgl/formations';
 import { FrameSyncPayload, SpatialStageEngine } from './webgl/SpatialStageEngine';
 
 const CHAPTER_SCROLL_TARGETS = [0.2, 0.38, 0.56, 0.7];
 const TICK_COUNT = 120;
+
+function hasWebGLSupport(): boolean {
+  try {
+    const probe = document.createElement('canvas');
+    const gl =
+      probe.getContext('webgl2') ||
+      probe.getContext('webgl') ||
+      probe.getContext('experimental-webgl');
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
 
 export function App() {
   const [lang, setLang] = useState<Lang>('zh');
@@ -38,6 +51,7 @@ export function App() {
   const [policyIdx, setPolicyIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [modal, setModal] = useState<'qr' | 'disclaimer' | null>(null);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dotRef = useRef<HTMLDivElement | null>(null);
@@ -47,10 +61,14 @@ export function App() {
   const footerRef = useRef<HTMLElement | null>(null);
 
   const engineRef = useRef<SpatialStageEngine | null>(null);
+  const fallbackFrameRef = useRef<((p: number) => void) | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const heroModeRef = useRef<HeroMode>(heroMode);
   heroModeRef.current = heroMode;
+  const lensExpandedRef = useRef<boolean>(lensExpanded);
+  lensExpandedRef.current = lensExpanded;
+  const mouseRef = useRef({ nx: 0, ny: 0 });
 
   const discreteRef = useRef({
     stage: 'hero' as LensLayout['stage'],
@@ -66,11 +84,22 @@ export function App() {
   }, []);
 
   const copyText = useCallback(
-    (text: string, msg: string) => {
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showToast(msg);
+    async (text: string, msg: string) => {
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          throw new Error('CLIPBOARD_UNAVAILABLE');
+        }
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        showToast(
+          lang === 'zh'
+            ? '当前浏览器禁止自动复制，请手动选中复制。'
+            : 'Clipboard blocked — please select and copy manually.'
+        );
+      }
     },
-    [showToast]
+    [showToast, lang]
   );
 
   useEffect(() => {
@@ -154,21 +183,54 @@ export function App() {
       }
     };
 
-    const engine = new SpatialStageEngine(canvasRef.current, handleFrame);
-    engineRef.current = engine;
+    const runStaticLayout = (scrollP: number) => {
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 800;
+      const layout = computeLensLayout(scrollP, vw, vh, lensExpandedRef.current);
+      handleFrame({
+        layout,
+        cyPx: layout.cy * vh,
+        diameterPx: layout.diameter,
+        lensOpacity: layout.opacity,
+        mouseNormX: mouseRef.current.nx,
+        mouseNormY: mouseRef.current.ny,
+      });
+    };
+
+    if (!hasWebGLSupport()) {
+      setWebglUnavailable(true);
+      fallbackFrameRef.current = runStaticLayout;
+      runStaticLayout(0);
+      return () => {
+        fallbackFrameRef.current = null;
+      };
+    }
+
+    let engine: SpatialStageEngine | null = null;
+    try {
+      engine = new SpatialStageEngine(canvasRef.current, handleFrame);
+      engineRef.current = engine;
+    } catch {
+      setWebglUnavailable(true);
+      fallbackFrameRef.current = runStaticLayout;
+      runStaticLayout(0);
+      return () => {
+        fallbackFrameRef.current = null;
+      };
+    }
 
     fetch(assetUrl('/media/manifest.json'))
       .then((r) => r.json())
-      .then((list: MediaItem[]) => engine.loadMediaItems(list))
+      .then((list: MediaItem[]) => engine?.loadMediaItems(list))
       .catch(() => {});
 
     return () => {
-      engine.dispose();
+      engine?.dispose();
       engineRef.current = null;
     };
   }, []);
 
-  // Crisp Lenis Smooth Scroll -> directly feeds engine without React setState!
+  // Crisp Lenis Smooth Scroll -> directly feeds engine or static fallback without React setState!
   useEffect(() => {
     const lenis = new Lenis({
       duration: 0.78,
@@ -182,7 +244,11 @@ export function App() {
       lenis.raf(time);
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      engineRef.current?.sync({ scrollProgress: p });
+      if (engineRef.current) {
+        engineRef.current.sync({ scrollProgress: p });
+      } else {
+        fallbackFrameRef.current?.(p);
+      }
       raf = requestAnimationFrame(rafLoop);
     };
     raf = requestAnimationFrame(rafLoop);
@@ -201,6 +267,8 @@ export function App() {
       const h = window.innerHeight || 1;
       const nx = (e.clientX / w) * 2 - 1;
       const ny = 1 - (e.clientY / h) * 2;
+      mouseRef.current.nx = nx;
+      mouseRef.current.ny = ny;
       const hMult = 0.25 + (e.clientX / w) * 2.55;
       const vMult = 0.25 + (e.clientY / h) * 2.55;
       engineRef.current?.sync({ mouseNormX: nx, mouseNormY: ny, hMult, vMult });
@@ -238,14 +306,14 @@ export function App() {
   return (
     <div id="top">
       <DotMatrixCanvas ref={dotRef} theme={theme} />
-      <canvas ref={canvasRef} className="webgl-canvas" />
+      {!webglUnavailable && <canvas ref={canvasRef} className="webgl-canvas" />}
       <CrosshairOverlay ref={crosshairRef} />
 
       <TopBar
         lang={lang}
         theme={theme}
         heroMode={heroMode}
-        showHeroMode={showHeroMode}
+        showHeroMode={showHeroMode && !webglUnavailable}
         onHeroModeChange={setHeroMode}
         onThemeChange={setTheme}
         onLangChange={setLang}
@@ -257,6 +325,7 @@ export function App() {
         stage={stage}
         chapterIndex={chapterIndex}
         lang={lang}
+        theme={theme}
         expanded={lensExpanded}
         onToggleExpand={() => setLensExpanded((v) => !v)}
         onScrollToCta={() => scrollToProgress(0.98)}
@@ -280,6 +349,7 @@ export function App() {
         ref={wbRef}
         mounted={wbMounted}
         lang={lang}
+        theme={theme}
         onCopyCli={() =>
           copyText(
             LINKS.cliInstall,

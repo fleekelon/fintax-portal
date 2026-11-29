@@ -60,6 +60,15 @@ export function TopBar({
       </div>
 
       <div className="top-right">
+        <a
+          href={`./workbench.html?lang=${lang}&theme=${theme}`}
+          className="glass-btn primary topbar-web-cta"
+          style={{ textDecoration: 'none' }}
+        >
+          <span className="topbar-cta-full">{lang === 'zh' ? '免安装离线版' : 'Web Workbench'}</span>
+          <span className="topbar-cta-compact">{lang === 'zh' ? '离线版' : 'Web'}</span>
+        </a>
+
         <div className="glass-track" role="radiogroup" aria-label="Language">
           <button
             type="button"

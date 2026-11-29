@@ -1,10 +1,11 @@
 import { Layers, QrCode, ShieldCheck, Sliders, Terminal } from 'lucide-react';
 import { forwardRef, useState } from 'react';
-import { Lang, PORTAL_METRICS, SITE_COPY, assetUrl } from '../config/fintaxConfig';
+import { Lang, PORTAL_METRICS, SITE_COPY, Theme, assetUrl } from '../config/fintaxConfig';
 
 interface FinTaxWorkbenchProps {
   mounted: boolean;
   lang: Lang;
+  theme: Theme;
   onCopyCli: () => void;
   onOpenQr: () => void;
 }
@@ -176,7 +177,7 @@ const SCENES: WorkbenchScene[] = [
 ];
 
 export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
-  function FinTaxWorkbench({ mounted, lang, onCopyCli, onOpenQr }, ref) {
+  function FinTaxWorkbench({ mounted, lang, theme, onCopyCli, onOpenQr }, ref) {
     const copy = SITE_COPY[lang];
     const [sceneIdx, setSceneIdx] = useState(0);
 
@@ -258,7 +259,25 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
             ))}
           </div>
 
-          <div style={{ justifySelf: 'end', display: 'inline-flex', gap: '6px' }}>
+          <div className="wb-topbar-actions">
+            <a
+              href={`./workbench.html?lang=${lang}&theme=${theme}`}
+              style={{
+                border: '1px solid rgba(255,84,38,0.55)',
+                background: '#ff5426',
+                color: '#ffffff',
+                borderRadius: '999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: 650,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+              }}
+            >
+              {lang === 'zh' ? '免安装实机版 ↗' : 'Open Web App ↗'}
+            </a>
             <button
               type="button"
               onClick={onCopyCli}
@@ -296,6 +315,21 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
               <QrCode size={11} /> IMA
             </button>
           </div>
+        </div>
+
+        <div className="wb-mobile-bar">
+          <a
+            href={`./workbench.html?lang=${lang}&theme=${theme}`}
+            className="wb-mobile-cta"
+          >
+            {lang === 'zh' ? '免安装离线实机版 ↗' : 'Open Web App ↗'}
+          </a>
+          <button type="button" className="wb-mobile-chip" onClick={onCopyCli}>
+            <Terminal size={11} /> CLI
+          </button>
+          <button type="button" className="wb-mobile-chip ima" onClick={onOpenQr}>
+            <QrCode size={11} /> IMA
+          </button>
         </div>
 
         <div className="wb-main">

@@ -364,6 +364,8 @@
     padding: 10px 12px;
     height: 60px;
     gap: 8px;
+    max-width: 100vw;
+    box-sizing: border-box;
   }
 
   .top-left {
@@ -392,6 +394,41 @@
     padding: 5px 8px !important;
   }
 
+  .lens-inner {
+    width: 90%;
+    gap: 7px;
+    padding-bottom: 0 !important;
+  }
+
+  .hero-badge-row {
+    font-size: 9.5px;
+    padding: 2px 8px;
+  }
+
+  .hero-title {
+    font-size: 20px;
+    line-height: 1.18;
+  }
+
+  .hero-sub {
+    font-size: 11.5px;
+    line-height: 1.42;
+    max-width: 268px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .hero-actions .glass-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
   .corner-footer {
     left: 12px;
     right: 12px;
@@ -399,5 +436,53 @@
     flex-direction: column;
     gap: 4px;
     text-align: center;
+  }
+}
+
+.topbar-web-cta {
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.topbar-cta-compact {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .top-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand-link svg {
+    width: 82px;
+    height: auto;
+  }
+
+  .top-right {
+    gap: 4px;
+  }
+
+  .top-right .glass-track {
+    padding: 2px;
+  }
+
+  .top-right .glass-seg {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+  }
+
+  .topbar-web-cta {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .topbar-cta-full {
+    display: none;
+  }
+
+  .topbar-cta-compact {
+    display: inline;
   }
 }

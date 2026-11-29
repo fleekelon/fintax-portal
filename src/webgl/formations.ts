@@ -45,16 +45,19 @@ export function computeLensLayout(
   vh: number,
   expanded: boolean
 ): LensLayout {
-  const baseDiam = Math.min(448, Math.min(vw, vh) * 0.52);
+  const isCompact = vw <= 720;
+  const baseDiam = isCompact
+    ? Math.min(344, Math.max(296, vw * 0.86))
+    : Math.min(448, Math.min(vw, vh) * 0.52);
   const expDiam = Math.min(690, Math.min(vw * 0.9, vh * 0.8));
 
   const enterCenter = smoothstep(0.03, 0.14, p);
   const enterWorkbench = smoothstep(0.73, 0.8, p);
   const enterCta = smoothstep(0.87, 0.95, p);
 
-  const heroCy = 0.82;
+  const heroCy = isCompact ? 0.58 : 0.82;
   const centerCy = 0.5;
-  const ctaCy = 0.8;
+  const ctaCy = isCompact ? 0.56 : 0.8;
 
   let cy = lerp(heroCy, centerCy, enterCenter);
   cy = lerp(cy, ctaCy, enterCta);

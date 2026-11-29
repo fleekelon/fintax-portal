@@ -6,8 +6,11 @@
   "scripts": {
     "sync:metrics": "node scripts/sync-portal-metrics.mjs",
     "check:metrics": "node scripts/sync-portal-metrics.mjs --check",
+    "sync:engine": "node scripts/sync-fintax-engine.mjs",
+    "check:engine": "node scripts/sync-fintax-engine.mjs --check",
+    "test:local": "node scripts/test-local-router.mjs",
     "dev": "node scripts/sync-portal-metrics.mjs && vite",
-    "build": "node scripts/sync-portal-metrics.mjs && tsc -b && vite build",
+    "build": "node scripts/sync-portal-metrics.mjs && node scripts/sync-fintax-engine.mjs --check && tsc -b && vite build && node scripts/build-sw.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
