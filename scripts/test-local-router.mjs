@@ -393,6 +393,18 @@ const cEu = await call('/calc', {
 });
 assert.equal(cEu.ok, true);
 assert.ok(Number.isFinite(cEu.result.netProfitEur));
+assert.equal(cEu.result.breakdown.customsLevies.tempDutyAppliesAbove150, false);
+assert.equal(cEu.result.breakdown.customsLevies.handlingFeeAppliesAbove150, true);
+const cEuOver150 = await call('/calc', {
+  method: 'POST',
+  body: JSON.stringify({
+    scenario: 'eu_low_value_parcel',
+    params: { sellingPriceEur: 200, vatRate: 0.19, hsLineCount: 1 },
+  }),
+});
+assert.equal(cEuOver150.ok, true);
+assert.equal(cEuOver150.result.exceeds150Threshold, true);
+assert.ok(cEuOver150.result.warnings.some((w) => w.includes('2026/2108') && w.includes('2026/2152') && w.includes('€2')));
 const cUs = await call('/calc', {
   method: 'POST',
   body: JSON.stringify({

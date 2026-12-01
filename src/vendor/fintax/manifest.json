@@ -10,7 +10,7 @@
     "lib/archive_kpis.js": "35ea8eebfe7b219cbd760cc9cb3a9828d700ac783e4eb7c62e672f4ee5774054",
     "lib/calc_shared.js": "8298db41d890fb64c8111f6d046ee0b3f8ce89f751303d4ae1781a52c1496591",
     "lib/calc_extra.js": "367b08ca68efb62d5f5e15cda0d26e81ef1336cfdbcd8206a2f099b0b2030977",
-    "lib/calc_crossborder.js": "5c54ebdff404dbbc87b9a09ecafaa5a59bc704ab3ddfbcf8189cb5bdb40e6fe8",
+    "lib/calc_crossborder.js": "52782d2bbf94060be5bca85b9bdd247face880df974b73d1c98057e7b7fc06f4",
     "lib/calc.js": "6bd3dcb9caf2dcd8b8c9c5aeb7a1673b116b8d721452c09d53b68d39a3ad6f58",
     "lib/platforms_v7.js": "7450f4bd2c28097ca94fe8ea5b5402122b1f7b6bc12e03662f82eafbc43b3d2a",
     "lib/platforms_v8.js": "a4ebd2eb7b937069e0ff68325954c0e6b87053b97c34fa23f45a1ff54f0e336b",
@@ -21,6 +21,6 @@
     "lib/report_core.js": "1da6de3747169fcee3a902a894f7feb94f9e03e87c674e89f9b36c2772b6a458",
     "lib/history_core.js": "e7f7a23a03b2a396dc7be6c2f4124f86dbffb11e1b15caf096a340e9c005ed78",
     "lib/annual_report.js": "dfba5b8528b9c69a3cf54e77771d915fca5cb141266f07d68859cf51ce6e48e9",
-    "workbench-ui.js": "0bdc14a56e3a49ca6e9583ce80a5d68fb1ed2d9ce6a78e6b3584646e348988a1"
+    "workbench-ui.js": "d8fc2aee62d0e35fd2a19513a230f1ef84112e37909dcbb6c6f75990b6b92fc1"
   }
 }

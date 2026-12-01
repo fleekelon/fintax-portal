@@ -184,8 +184,8 @@ export const POLICY_MILESTONES: PolicyMilestone[] = [
     enTitle: 'EU Low-Value Parcels: +€3 Duty & +€2 Handling Fee',
     impact: '7 月起 €3 临时关税 + 11 月起 €2 处理费 + PID',
     enImpact: '€3 interim duty (Jul) + €2 handling fee (Nov) + PID filing',
-    detail: '按税则归类项与计费项叠加计费，直邮小包毛利直接承压，需重算直邮 vs 欧盟本地仓成本。',
-    enDetail: 'Per-tariff-line charges compress direct parcel margins; compare direct mail vs EU warehouse.',
+    detail: '按税则归类项与计费项叠加计费（按 Reg (EU) 2026/2108 & 2026/2152，超 €150 B2C 远程销售不适用 €3 临时关税而改走常规从价关税，但 €2 处理费仍照常适用），直邮小包毛利直接承压，需重算直邮 vs 欧盟本地仓成本。',
+    enDetail: 'Per-tariff-line charges compress direct parcel margins (under Reg (EU) 2026/2108 & 2026/2152, B2C distance sales over €150 switch from the €3 duty to regular ad valorem duty, while the €2 handling fee still applies); compare direct mail vs EU warehouse.',
   },
   {
     id: 'm3',
