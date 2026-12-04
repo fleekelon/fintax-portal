@@ -1,7 +1,7 @@
 {
   "schema": "fintax-vendor-manifest/v1",
   "files": {
-    "lib/version.js": "d9fc61465416bae62253b14d09f3680c05df633c3285adc1330b478a568a7892",
+    "lib/version.js": "13edc3d5240d4620c71989b0e2e87430702657e86a6c47192040c0fd77dee784",
     "lib/bytes_compat.js": "8f177edcd60ce94236257859687118559042df69d4c28a1b9631fdf1e9950f51",
     "lib/crypto_pure.js": "30822317ee691f7bb0ed7f1ba5a458ab63eabeacfb39a86fbc36f9126a7c3d48",
     "lib/inflate_raw.js": "340d1e8c6b29a789747cc19715b89d158bdf9933be19e90ced09dee5d9c954c4",
@@ -21,6 +21,6 @@
     "lib/report_core.js": "1da6de3747169fcee3a902a894f7feb94f9e03e87c674e89f9b36c2772b6a458",
     "lib/history_core.js": "e7f7a23a03b2a396dc7be6c2f4124f86dbffb11e1b15caf096a340e9c005ed78",
     "lib/annual_report.js": "dfba5b8528b9c69a3cf54e77771d915fca5cb141266f07d68859cf51ce6e48e9",
-    "workbench-ui.js": "d8fc2aee62d0e35fd2a19513a230f1ef84112e37909dcbb6c6f75990b6b92fc1"
+    "workbench-ui.js": "e92ce19c5123ae9a6b7d2f77c263f46ad5567ee9cac4d2ca8ef87bef494dfa35"
   }
 }
