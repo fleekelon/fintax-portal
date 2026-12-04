@@ -234,7 +234,7 @@ export function ChapterLensContent({
               'wx',
               LINKS.wechat,
               lang === 'zh'
-                ? '已复制微信号 emjj6666（可备注：十月回测 / IMA对账）'
+                ? '已复制微信号 emjj6666（可备注：解析器定制 / IMA对账）'
                 : 'WeChat emjj6666 copied'
             )
           }

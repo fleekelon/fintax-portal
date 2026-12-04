@@ -400,8 +400,8 @@ export function App() {
                 copyText(
                   LINKS.wechat,
                   lang === 'zh'
-                    ? '已复制微信 emjj6666（备注：IMA对账 / IMA退税 / 十月回测）'
-                    : 'Copied WeChat ID: emjj6666 (Note: IMA Audit / Rebate / Oct Backtest)'
+                    ? '已复制微信 emjj6666（备注：IMA对账 / IMA退税 / 解析器定制）'
+                    : 'Copied WeChat ID: emjj6666 (Note: IMA Audit / Rebate / Custom Parser)'
                 )
               }
             >

@@ -208,8 +208,8 @@ export const POLICY_MILESTONES: PolicyMilestone[] = [
     enTitle: 'US FIOR+CTPAT Mandate, T86 Suspension & IEEPA Refund',
     impact: '2027-01-05 FIOR 生效 · Type 11 vs 9810 DDP 重算',
     enImpact: 'FIOR+CTPAT effective 2027-01-05 · Type 11 vs 9810 DDP + ACE CAPE',
-    detail: '2027-01-05 起境外进口商（FIOR）须经 CTPAT-validated 资质或 CTPAT-validated 报关行清关（空壳美司 LLC 失效；本土 IOR 须在美依法设立且位于美国，持续满足合资格实益所有与控制（≥51% 美籍/绿卡），或由本申报主体自身持续直接持有足额无负担美国不动产（按无负担净值取 $20M 与上年申报进口货值孰高）；报关行 §111.29 核验延期须申请获准（最晚 2027-05-06），且不推迟 2027-01-05 FIOR 生效日）；T86 暂停并将法定废除，同步梳理 CBP ACE CAPE / Form 4811 历史退税路径。',
-    enDetail: 'From 2027-01-05, Foreign Importers of Record (FIOR) must clear via CTPAT-validated status or CTPAT-validated brokers (shell US LLCs fail; domestic IOR qualification requires being lawfully established and located in the US, continuously meeting qualifying beneficial ownership & control (≥51% US citizens/green-card holders), or the filing entity itself continuously and directly holding sufficient unencumbered US real property (unencumbered net equity at the greater of $20M or prior-year entered import value); broker §111.29 verification extensions require an approved application (no later than 2027-05-06) and do not postpone the 2027-01-05 FIOR effective date); model post-T86 landing costs and track IEEPA refunds via CBP ACE CAPE / Form 4811.',
+    detail: '2027-01-05 起境外进口商（FIOR）须经 CTPAT-validated 资质或 CTPAT-validated 报关行清关（空壳美司 LLC 失效；本土 IOR 须在美依法设立且位于美国，持续满足合资格实益所有与控制（≥51% 美籍/绿卡），或由本申报主体自身持续直接持有重大金额无负担美国不动产——19 CFR §110.2(b) 法条原文为 significant amount of unencumbered real property，未写死固定金额，由 CBP 依规个案核验；报关行 §111.29 核验延期须申请获准［最晚 2027-05-06］，且不推迟 2027-01-05 FIOR 生效日）；同步留意 USTR Section 301 178 项豁免（9903.88.69 / 9903.88.70）已延至 2027-01-09 23:59 EST（到期无自动续延承诺）；T86 暂停并将法定废除，并梳理 CBP ACE CAPE / Form 4811 历史退税路径。',
+    enDetail: 'From 2027-01-05, Foreign Importers of Record (FIOR) must clear via CTPAT-validated status or CTPAT-validated brokers (shell US LLCs fail; domestic IOR qualification requires being lawfully established and located in the US, continuously meeting qualifying beneficial ownership & control (≥51% US citizens/green-card holders), or the filing entity itself continuously and directly holding a significant amount of unencumbered US real property under 19 CFR §110.2(b) (91 FR 69977, assessed case-by-case by CBP with no fixed statutory dollar cap); broker §111.29 verification extensions require an approved application (no later than 2027-05-06) and do not postpone the 2027-01-05 FIOR effective date); also track USTR Section 301 178 exclusions (9903.88.69 / 9903.88.70) extended through 2027-01-09 23:59 EST (no automatic renewal), model post-T86 landing costs, and trace IEEPA refunds via CBP ACE CAPE / Form 4811.',
   },
 ];
 
@@ -258,7 +258,7 @@ export const SITE_COPY = {
     ],
     wbBadge: '实时双引擎体验台 · 切换实机截图 / IMA 3200px 架构图 / 拖动沙盘滑块算税',
     ctaTitle: '原始账单留在本机。\n专业底稿与风控，交给我们。',
-    ctaDesc: `免费直装开源插件跑通本月核对单，或扫码先逛 IMA ${PORTAL_METRICS.imaFreePublicGuides} 篇免费公开问答；11/20–12/10 同步招募 6 家跨境企业参与十月账单本地回测。`,
+    ctaDesc: `免费直装开源插件或打开免安装浏览器离线工作台跑通本月核对单，扫码先逛 IMA ${PORTAL_METRICS.imaFreePublicGuides} 篇免费公开问答；同步开放小众平台与城商行回单离线解析器免费定制共建。`,
     btnInstall: '复制安装命令',
     btnImaQr: '扫码看 IMA 公开橱窗',
     btnWechat: '复制微信 emjj6666',
@@ -311,7 +311,7 @@ export const SITE_COPY = {
     ],
     wbBadge: 'Live FinTax Workbench · Inspect real UI captures, 3200px IMA diagrams & interactive tax sandbox',
     ctaTitle: 'Raw statements stay local.\nCompliance & workbooks, solved.',
-    ctaDesc: `Install the MIT open-source plugin free, scan the IMA QR for ${PORTAL_METRICS.imaFreePublicGuides} public guides, or join the Oct local backtest cohort (6 cross-border sellers).`,
+    ctaDesc: `Launch the zero-install browser offline workbench or MIT plugin free, scan the IMA QR for ${PORTAL_METRICS.imaFreePublicGuides} public guides, or request custom offline parsers for niche platforms & bank receipts.`,
     btnInstall: 'Copy CLI Install',
     btnImaQr: 'IMA Public Showcase QR',
     btnWechat: 'Copy WeChat emjj6666',

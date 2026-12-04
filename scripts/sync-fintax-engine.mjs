@@ -59,7 +59,7 @@ function assertBrowserClean(label, content) {
   if (/from\s+['"]node:/.test(content)) {
     throw new Error(`[sync-fintax-engine] Forbidden node:* import in ${label}`);
   }
-  if (/fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.4|V2\.4\.1/.test(content)) {
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.[0-9]+|V2\.4\.[1-4]/.test(content)) {
     throw new Error(`[sync-fintax-engine] Forbidden font or legacy version token in ${label}`);
   }
 }

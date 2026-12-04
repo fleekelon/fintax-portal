@@ -255,7 +255,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
                     onCopyText(
                       LINKS.wechat,
                       lang === 'zh'
-                        ? '已复制微信 emjj6666（备注：十月回测 / IMA对账 / IMA退税）'
+                        ? '已复制微信 emjj6666（备注：解析器定制 / IMA对账 / IMA退税）'
                         : 'Copied WeChat ID: emjj6666'
                     )
                   }

@@ -429,25 +429,27 @@ await assert.rejects(
   (e) => e?.status === 400 && e?.data?.code === 'INVALID_REPORT_FORMAT',
 );
 
+const portalMetrics = JSON.parse(fs.readFileSync(path.join(portalRoot, 'src', 'config', 'portalMetrics.json'), 'utf8'));
+const expectedDocs = String(portalMetrics.imaTotalDocs);
 const imaZh = await call('/ima-quick', { method: 'POST', body: JSON.stringify({ query: '810号令', lang: 'zh' }) });
 const imaEn = await call('/ima-quick', { method: 'POST', body: JSON.stringify({ query: 'DAC7', lang: 'en' }) });
 assert.equal(imaZh.browserStandalone, true);
-assert.ok(imaZh.message.includes('281') && !imaZh.message.includes('279'), 'IMA zh message must use portalMetrics (281)');
-assert.ok(imaEn.message.includes('281') && /Browser Local-First/.test(imaEn.message), 'IMA en message must be localized & use 281');
+assert.ok(imaZh.message.includes(expectedDocs) && !imaZh.message.includes('279'), `IMA zh message must use portalMetrics (${expectedDocs})`);
+assert.ok(imaEn.message.includes(expectedDocs) && /Browser Local-First/.test(imaEn.message), `IMA en message must be localized & use ${expectedDocs}`);
 
 const distDir = path.join(portalRoot, 'dist');
 for (const f of ['index.html', 'workbench.html', 'sw-workbench.js']) {
   const full = path.join(distDir, f);
   assert.ok(fs.existsSync(full), `Missing dist/${f}`);
   const txt = fs.readFileSync(full, 'utf8');
-  assert.doesNotMatch(txt, /fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.4|V2\.4\.1/);
+  assert.doesNotMatch(txt, /fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.[0-9]+|V2\.4\.[1-4]/);
 }
 const swTxt = fs.readFileSync(path.join(distDir, 'sw-workbench.js'), 'utf8');
 assert.ok(swTxt.includes('./workbench.html'), 'SW must precache workbench.html');
 assert.ok(swTxt.includes('./media/ima_qr.png'), 'SW must precache ima_qr.png');
 for (const f of fs.readdirSync(path.join(distDir, 'assets')).filter((n) => n.endsWith('.js'))) {
   const txt = fs.readFileSync(path.join(distDir, 'assets', f), 'utf8');
-  assert.doesNotMatch(txt, /fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.4|V2\.4\.1/, `Blocked token in ${f}`);
+  assert.doesNotMatch(txt, /fonts\.googleapis\.com|fonts\.gstatic\.com|v0\.8\.[0-9]+|V2\.4\.[1-4]/, `Blocked token in ${f}`);
 }
 
 call.dispose();

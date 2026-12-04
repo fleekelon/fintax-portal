@@ -61,8 +61,8 @@ const SCENES: WorkbenchScene[] = [
     tag: 'dsh-fintax',
     kind: 'image',
     img: assetUrl('/media/showcase/statement-radar.webp'),
-    caption: `界面示意图采自 v0.8.5 历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginChannels} 大通道与 Stage 3 银行回单核销）`,
-    enCaption: `UI preview captured from v0.8.5 historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginChannels} channels & Stage 3 bank receipt matching)`,
+    caption: `界面示意图采自早期历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginChannels} 大通道与 Stage 3 银行回单核销）`,
+    enCaption: `UI preview captured from an earlier historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginChannels} channels & Stage 3 bank receipt matching)`,
     group: 'plugin',
     metrics: [
       {
@@ -88,8 +88,8 @@ const SCENES: WorkbenchScene[] = [
     tag: 'dsh-fintax',
     kind: 'image',
     img: assetUrl('/media/showcase/calc-engines.webp'),
-    caption: `界面示意图采自 v0.8.5 历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginEngines} 大确定性算税引擎）`,
-    enCaption: `UI preview captured from v0.8.5 historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginEngines} deterministic tax engines)`,
+    caption: `界面示意图采自早期历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginEngines} 大确定性算税引擎）`,
+    enCaption: `UI preview captured from an earlier historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginEngines} deterministic tax engines)`,
     group: 'plugin',
     metrics: [
       {
