@@ -45,7 +45,7 @@ const SNAPSHOT_BODY_WHITELIST = [
 const REASSIGN_PATCH_WHITELIST = [
   'entityKey', 'entityLabel', 'entityName', 'shopKey', 'shopLabel', 'storeScope',
   'vatTaxpayerType', 'citAssessedMode', 'euOrderCount', 'usTransactionCount',
-  'euSalesEur', 'usSalesUsd', 'declaredVatSalesCny', 'force', 'expectedRevision',
+  'euSalesEur', 'usSalesUsd', 'declaredVatSalesCny', 'force', 'expectedRevision', 'expectedCollisions',
 ]
 
 function apiError(status, code, message, extra = {}) {
