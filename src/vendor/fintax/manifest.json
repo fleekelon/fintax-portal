@@ -1,7 +1,7 @@
 {
   "schema": "fintax-vendor-manifest/v1",
   "files": {
-    "lib/version.js": "2eb1da75007b54e9ea58fc9475b734583b28c523a93e9c6bc8e50afbbd8ad771",
+    "lib/version.js": "258386ce51a75dba24c1b9bb9f967c6636f6594863749f30f63846d3ed4f6a42",
     "lib/bytes_compat.js": "8f177edcd60ce94236257859687118559042df69d4c28a1b9631fdf1e9950f51",
     "lib/crypto_pure.js": "30822317ee691f7bb0ed7f1ba5a458ab63eabeacfb39a86fbc36f9126a7c3d48",
     "lib/inflate_raw.js": "340d1e8c6b29a789747cc19715b89d158bdf9933be19e90ced09dee5d9c954c4",
@@ -9,18 +9,18 @@
     "lib/statement_shared.js": "ead7de9613f2adc9113309fa6c3552cde2061a2ee8ccdeeff628a6be71cf5c0d",
     "lib/archive_kpis.js": "f2820f40a5782b55d4f2a9c2ad04d786e5e98db9ee28eb546c89048621deda96",
     "lib/calc_shared.js": "5e2760f6bbb5b7ff01cf4895e4e443b1c47b08761d5f71aa8a9d90a70929a9c6",
-    "lib/calc_extra.js": "a4cb02cb2d6e391f427d85ed6091afa0eba867c8d8709ac675b2b9bb4cddf123",
+    "lib/calc_extra.js": "49c02ba6a014f0b12d8b74642a065fddaff278e02515d70b4153e329effd1c41",
     "lib/calc_crossborder.js": "f1c4571bfc3fe1b4458af1333f95e3c7efbd54bc395e94ebbf3f0059ef743d70",
     "lib/calc.js": "333dd0233b6a903ca2742d9c3a460bd851cc706c21be8d9bd404d63b67482380",
     "lib/platforms_v7.js": "7450f4bd2c28097ca94fe8ea5b5402122b1f7b6bc12e03662f82eafbc43b3d2a",
     "lib/platforms_v8.js": "a68ce6e39aa2e4578b81285d356c79529cb0d1b95106c9a8d98fd72db01a3d05",
-    "lib/platforms_v9.js": "c3b2cb5972788640414c42d1240816a3cf7b8ddc23e4204b909d37eca0bf5012",
+    "lib/platforms_v9.js": "18b54d94d1062de389b6616962b71c17817adeaa90e1f8ed2bdcd1dba864773d",
     "lib/platforms_extra.js": "9e435dac3da41889cb97460f0984146341a6d520e21696cdc541dc73499e6533",
-    "lib/bank_receipt.js": "b488be66f7e66b0f4aed117d2466b08e44ea147376a6ef7aee2cd0fb953a9400",
-    "lib/statement_core.js": "596ed6b1f4fdc018e1a0c41f1cf8793aacef93bd8d72bb3e8d1879fb8611523a",
-    "lib/report_core.js": "1da6de3747169fcee3a902a894f7feb94f9e03e87c674e89f9b36c2772b6a458",
-    "lib/history_core.js": "d8604cb79141f2f6d3f206176ad8fdf1ad87a92c5602002cca4cd299d87d5cfd",
+    "lib/bank_receipt.js": "7b181c611b8f41ea8c78406ee6c64512780c0caa5c6f69ba32088edc3b415e81",
+    "lib/statement_core.js": "9b38e902c3d609d24f73de61220809c7271293d96a5f1f9acf132b5acc97d8b7",
+    "lib/report_core.js": "b368807e9f48fc73a6a466154a27bd98bf17eef368098b4a76d444438f23903e",
+    "lib/history_core.js": "10779425c63433b7103990151e9a9e1dc89b5321461a1757256235c7a2820991",
     "lib/annual_report.js": "0a2476e6f2a98f834f183b363afe0a164a66c47997239648c35cd65847377b9a",
-    "workbench-ui.js": "7d4a03bc9505eb4ba13e7b42d1d83f8998ed74ef42b09c6bf07a73a255138edf"
+    "workbench-ui.js": "34332304a188795e0605bdac85b1a570816224e42fdd36256a36ce0b5c7711d0"
   }
 }
