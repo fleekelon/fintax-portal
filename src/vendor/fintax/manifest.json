@@ -9,9 +9,9 @@
     "lib/statement_shared.js": "15a13bb7973fbad0bcb3cc9e1896aa7641fa828bac3a7d619c403aae0663d740",
     "lib/archive_kpis.js": "f2820f40a5782b55d4f2a9c2ad04d786e5e98db9ee28eb546c89048621deda96",
     "lib/calc_shared.js": "5e2760f6bbb5b7ff01cf4895e4e443b1c47b08761d5f71aa8a9d90a70929a9c6",
-    "lib/calc_extra.js": "c1508bc805f4554a690c2ca75132a1904b3d52deec5866e56bd24f7ee3dc90af",
+    "lib/calc_extra.js": "f2d76095fc9c47dbfb2d8f8befb1ea6c8be5863e973a03a1d7fb0c5e5925f860",
     "lib/calc_crossborder.js": "216e9b251dd07bce203864beb219109f7fc77ca800ba4576933b70330c5131a2",
-    "lib/calc.js": "5a689baa21246d04846c0ccc9971761696ee1692a7c450c8cc7f62da849d2aa8",
+    "lib/calc.js": "f69b63df97709ae7df21a03a61d90c6a65a056f8e86a771cf8e2cf6a8b882a2e",
     "lib/platforms_v7.js": "7450f4bd2c28097ca94fe8ea5b5402122b1f7b6bc12e03662f82eafbc43b3d2a",
     "lib/platforms_v8.js": "f8e59a3b5dbcc787f919c87a9d19c8205ea1662d3b9912abb86ecc3f35f262cc",
     "lib/platforms_v9.js": "baa3f61a19c9d27fcd5852a32fb0a92df9b9d183ee4df72c592a5e8c32eb5c9c",
@@ -21,6 +21,6 @@
     "lib/report_core.js": "b368807e9f48fc73a6a466154a27bd98bf17eef368098b4a76d444438f23903e",
     "lib/history_core.js": "de11840463407523ebf5bd741e074bdf33aaa787f2cc132241153b497dcbab29",
     "lib/annual_report.js": "0a2476e6f2a98f834f183b363afe0a164a66c47997239648c35cd65847377b9a",
-    "workbench-ui.js": "37d3c9f2c60636092479b217ec55aa794373df5353c02acd67dccf2aeb259c99"
+    "workbench-ui.js": "ad7381ed8eddd68b644ac55c674d963cbe6860ba46b8d706f98cf8a4a1a9ff5b"
   }
 }
