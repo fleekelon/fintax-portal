@@ -8,7 +8,10 @@ import { createLocalApiRouter } from '../src/browser-engine/localApiRouter.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const portalRoot = path.resolve(__dirname, '..');
-const samplesDir = path.resolve('C:/Users/llg38/Desktop/dsh-fintax-发布包/测试账单样本');
+// 可选的本地账单样本：默认找与本仓同级的“测试账单样本”，也可用 FINTAX_SAMPLES_DIR 指定。
+const samplesDir = process.env.FINTAX_SAMPLES_DIR
+  ? path.resolve(process.env.FINTAX_SAMPLES_DIR)
+  : path.resolve(portalRoot, '..', '测试账单样本');
 
 function buildRealZip(entries) {
   const localParts = [];

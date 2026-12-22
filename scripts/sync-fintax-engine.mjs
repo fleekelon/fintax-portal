@@ -7,9 +7,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const portalRoot = path.resolve(__dirname, '..');
 const checkOnly = process.argv.includes('--check');
 
+// 默认取与本仓同级的 dsh-fintax；其他布局（如 worktree）用 DSH_FINTAX_DIR 指定。
 const defaultSource = process.env.DSH_FINTAX_DIR
   ? path.resolve(process.env.DSH_FINTAX_DIR)
-  : path.resolve('C:/Users/llg38/Desktop/dsh-fintax-发布包/dsh-fintax');
+  : path.resolve(portalRoot, '..', 'dsh-fintax');
 
 const vendorRoot = path.join(portalRoot, 'src', 'vendor', 'fintax');
 const vendorLibDir = path.join(vendorRoot, 'lib');
