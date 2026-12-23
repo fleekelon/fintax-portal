@@ -154,6 +154,33 @@ assert.equal(bankRes.summaries[0].role, 'bank_receipt');
 // 5. P0-3 regression: Amazon US + SHEIN NA MUST count BOTH into usSalesUsd ($59,500) & usTransactionCount (2)
 const v9Sales = buildV9DemoFiles().filter((f) => f.role === 'sales_platform');
 assert.equal(v9Sales.length, 2);
+// Mixed currencies inside one statement: no cross-currency totals in data, export or archive, and never "0" as a stand-in.
+const mixedCcyCsv = ['订单号,结算时间,站点,币种,经营模式,商品零售价,商家优惠券,退款金额,平台佣金,尾程物流费,应结金额', 'T1,2026-11-03,US,USD,半托管,100.11,0,0,10.03,5.04,85.04', 'T2,2026-11-04,DE,EUR,半托管,200.22,0,0,20.07,10.08,170.07'].join('\n');
+const mixedCcy = await call('/parse', {
+  method: 'POST',
+  body: JSON.stringify({ files: [{ name: 'temu_settlement.csv', dataBase64: Buffer.from(mixedCcyCsv).toString('base64') }], fxRates: { USD: 7, EUR: 8 }, fxConfirmed: true }),
+});
+assert.equal(mixedCcy.consolidated.ready, false);
+assert.deepEqual(mixedCcy.consolidated.mixedCurrencySheets[0].currencies, ['USD', 'EUR']);
+assert.equal(mixedCcy.summaries[0].grossSales, null);
+assert.equal(mixedCcy.summaries[0].horizontalBalanced, null);
+assert.equal(mixedCcy.archiveToken, undefined);
+assert.match(mixedCcy.archiveBlockReason, /混有多个币种/);
+for (const format of ['html', 'md', 'csv']) {
+  const exp = await call('/parse/export', { method: 'POST', body: JSON.stringify({ cacheToken: mixedCcy.cacheToken, format }) });
+  assert.doesNotMatch(exp.content, /300\.33|✔ 通过/, `mixed-currency ${format} export must not add currencies together`);
+}
+
+// Rebate calculator: no export date means pending; simulation is opt-in and labelled.
+const rebateParams = { purchaseGrossCny: 113000, exportFobCny: 135600, productCategory: 'battery_22' };
+const calcRebate = async (extra) => (await call('/calc', { method: 'POST', body: JSON.stringify({ scenario: 'export_rebate_cancel_impact', params: { ...rebateParams, ...extra } }) })).result;
+const rebatePending = await calcRebate({});
+assert.equal(rebatePending.status, 'pending_confirmation');
+assert.equal(rebatePending.newGrossProfit, null);
+assert.equal((await calcRebate({ policySimulation: true })).resultType, 'policy_simulation');
+const rebateDated = await calcRebate({ exportDate: '2027-01-05' });
+assert.deepEqual([rebateDated.resultType, rebateDated.oldGrossProfit, rebateDated.newGrossProfit], ['actual_business', 28600, 20000]);
+
 const usPair = await call('/parse', {
   method: 'POST',
   body: JSON.stringify({

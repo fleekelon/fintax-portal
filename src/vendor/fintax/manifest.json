@@ -6,21 +6,21 @@
     "lib/crypto_pure.js": "30822317ee691f7bb0ed7f1ba5a458ab63eabeacfb39a86fbc36f9126a7c3d48",
     "lib/inflate_raw.js": "340d1e8c6b29a789747cc19715b89d158bdf9933be19e90ced09dee5d9c954c4",
     "lib/local_store_error.js": "29298367acd0b157e7654afa16322d2480b961a8b7d808fc4121d32ac077fd3e",
-    "lib/statement_shared.js": "15a13bb7973fbad0bcb3cc9e1896aa7641fa828bac3a7d619c403aae0663d740",
+    "lib/statement_shared.js": "2f5e77b7f7ccc7befb0098d9d99883826755640827e966203cad4b4b93d6960b",
     "lib/archive_kpis.js": "f2820f40a5782b55d4f2a9c2ad04d786e5e98db9ee28eb546c89048621deda96",
     "lib/calc_shared.js": "5e2760f6bbb5b7ff01cf4895e4e443b1c47b08761d5f71aa8a9d90a70929a9c6",
-    "lib/calc_extra.js": "f2d76095fc9c47dbfb2d8f8befb1ea6c8be5863e973a03a1d7fb0c5e5925f860",
+    "lib/calc_extra.js": "05cc641a65c907fdf104318220905d723cdd1d838cdd6feba030fa1cbaa46c38",
     "lib/calc_crossborder.js": "216e9b251dd07bce203864beb219109f7fc77ca800ba4576933b70330c5131a2",
-    "lib/calc.js": "f69b63df97709ae7df21a03a61d90c6a65a056f8e86a771cf8e2cf6a8b882a2e",
+    "lib/calc.js": "288ddb16c6ec0a83381deae0bc45aa7ee4c3215aea21fd43020351fbb4b9c85f",
     "lib/platforms_v7.js": "7450f4bd2c28097ca94fe8ea5b5402122b1f7b6bc12e03662f82eafbc43b3d2a",
     "lib/platforms_v8.js": "f8e59a3b5dbcc787f919c87a9d19c8205ea1662d3b9912abb86ecc3f35f262cc",
     "lib/platforms_v9.js": "baa3f61a19c9d27fcd5852a32fb0a92df9b9d183ee4df72c592a5e8c32eb5c9c",
-    "lib/platforms_extra.js": "9e435dac3da41889cb97460f0984146341a6d520e21696cdc541dc73499e6533",
+    "lib/platforms_extra.js": "f57aa96d8fe0410c6a87ff0d729c7421a193e33ef61c7fc02efc7f30ee82cb55",
     "lib/bank_receipt.js": "808fedaec9bab4737c794bb664acd1300bcf08f91f42fd1359a9efea1e9b13f7",
-    "lib/statement_core.js": "7434a8f951fd37c13a368f064c895c53dc0477fe4244ae7e84d66515b6efe231",
-    "lib/report_core.js": "b368807e9f48fc73a6a466154a27bd98bf17eef368098b4a76d444438f23903e",
+    "lib/statement_core.js": "b436864ccaf21906adec9e26afd8167973b1d4235073dd7c85edbb5fcea87f69",
+    "lib/report_core.js": "4bb8e44fa6f117d3a94c9fd264596d6774594d441abe2cb6a33487b5606e7b07",
     "lib/history_core.js": "de11840463407523ebf5bd741e074bdf33aaa787f2cc132241153b497dcbab29",
     "lib/annual_report.js": "0a2476e6f2a98f834f183b363afe0a164a66c47997239648c35cd65847377b9a",
-    "workbench-ui.js": "ad7381ed8eddd68b644ac55c674d963cbe6860ba46b8d706f98cf8a4a1a9ff5b"
+    "workbench-ui.js": "d6d58102974a3b540a3da3945d58463d80089c968270bee3839ae967100e39d2"
   }
 }

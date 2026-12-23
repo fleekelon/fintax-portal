@@ -157,11 +157,12 @@ export function executeParse(body = {}) {
     archiveMonth,
   })
 
-  const fxConfirmationNeeded = Boolean(summaries.some((s) => s.role !== 'bank_receipt' && s.currency !== 'CNY') && !body.fxConfirmed)
+  const fxConfirmationNeeded = Boolean(summaries.some((s) => s.role !== 'bank_receipt' && s.currency !== 'CNY') && !body.fxConfirmed && !consolidated?.mixedCurrencySheets?.length)
   let archiveBlockReason
   let archiveToken
   if (demo) archiveBlockReason = '示例仅供预览。'
   else if (!coverage.complete) archiveBlockReason = '请核对未解析账单或工作表后重新导入。'
+  else if (consolidated.mixedCurrencySheets?.length) archiveBlockReason = '账单混有多个币种，请按币种拆分后重新导入再归档。'
   else if (!consolidated.ready || fxConfirmationNeeded) archiveBlockReason = '请核对账单币种并确认所用汇率。'
   else if (!archiveMonth) archiveBlockReason = '请按可识别的单一账期分别导入归档。'
   else {
