@@ -132,7 +132,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
         </svg>
 
         <div
-          className="lens-inner"
+          className={`lens-inner${stage === 'chapter' && expanded ? ' expanded' : ''}`}
           style={{
             paddingBottom: stage === 'hero' || stage === 'cta' ? '34px' : '0px',
           }}
@@ -156,7 +156,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
                   className="glass-btn primary"
                   style={{ textDecoration: 'none' }}
                 >
-                  {lang === 'zh' ? '免安装离线对账' : 'Launch Web App'}
+                  {lang === 'zh' ? '直接用网页版' : 'Launch Web App'}
                 </a>
                 <button type="button" className="glass-btn" onClick={onScrollToCta}>
                   {copy.heroCta}
@@ -184,7 +184,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
                   textTransform: 'uppercase',
                 }}
               >
-                0{chapterIndex + 1} / 04 · {chapter.enLabel}
+                0{chapterIndex + 1} / 04{lang === 'zh' ? '' : ` · ${chapter.enLabel}`}
               </div>
               <h2 className="chapter-title">{chapter.title}</h2>
               <p className="chapter-sub">{expanded ? chapter.expandedSub : chapter.subtitle}</p>
@@ -255,7 +255,7 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
                     onCopyText(
                       LINKS.wechat,
                       lang === 'zh'
-                        ? '已复制微信 emjj6666（备注：解析器定制 / IMA对账 / IMA退税）'
+                        ? '已复制微信号 emjj6666'
                         : 'Copied WeChat ID: emjj6666'
                     )
                   }
@@ -271,7 +271,6 @@ export const CircularDial = forwardRef<CircularDialHandle, CircularDialProps>(fu
                 <a href={LINKS.npm} target="_blank" rel="noreferrer">
                   npm package
                 </a>
-                <span>{LINKS.email}</span>
               </div>
             </>
           )}

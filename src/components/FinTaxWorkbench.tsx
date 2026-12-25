@@ -43,83 +43,84 @@ function fmtCnyEn(wan: number): string {
 const SCENES: WorkbenchScene[] = [
   {
     id: 'sandbox',
-    title: '合规雷达与四层口径沙盘',
-    enTitle: 'Live Radar & 4-Layer Sandbox',
-    tag: 'INTERACTIVE',
+    title: '收入和到手试算',
+    enTitle: 'Revenue & Payout Sandbox',
+    tag: '可以拖动',
+    enTag: 'INTERACTIVE',
     kind: 'sandbox',
     group: 'sandbox',
     metrics: [
-      { k: '算账内核', v: 'BigInt 0.01 分', enK: 'Core Math', enV: 'BigInt 0.0001 CNY' },
+      { k: '计算精度', v: '精确到分', enK: 'Precision', enV: 'To the cent' },
       { k: '5万行实测', v: '0.55 秒离线', enK: '50k-Row Bench', enV: '0.55s Local Offline' },
       { k: '质量门禁', v: 'CI 全量单测 + 红队门禁', enK: 'Quality Gate', enV: 'Full CI Suite + Red-Team' },
     ],
   },
   {
     id: 'radar',
-    title: `${PORTAL_METRICS.pluginChannels} 通道离线对账雷达`,
-    enTitle: `${PORTAL_METRICS.pluginChannels}-Channel Offline Radar`,
+    title: `${PORTAL_METRICS.pluginChannels} 个通道查账单`,
+    enTitle: `Statements from ${PORTAL_METRICS.pluginChannels} Channels`,
     tag: 'dsh-fintax',
     kind: 'image',
     img: assetUrl('/media/showcase/statement-radar.webp'),
-    caption: `界面示意图采自早期历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginChannels} 大通道与 Stage 3 银行回单核销）`,
-    enCaption: `UI preview captured from an earlier historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginChannels} channels & Stage 3 bank receipt matching)`,
+    caption: `截图来自早期版本，现在支持 ${PORTAL_METRICS.pluginChannels} 个通道和银行回单`,
+    enCaption: `Screenshot from an earlier version. The plugin now covers ${PORTAL_METRICS.pluginChannels} channels and bank receipts`,
     group: 'plugin',
     metrics: [
       {
-        k: '覆盖通道',
-        v: `${PORTAL_METRICS.pluginPlatforms} 平台 + ${PORTAL_METRICS.pluginWallets} 结汇`,
+        k: '支持的通道',
+        v: `${PORTAL_METRICS.pluginPlatforms} 个平台 + ${PORTAL_METRICS.pluginWallets} 个收款通道`,
         enK: 'Channels',
         enV: `${PORTAL_METRICS.pluginPlatforms} Platforms + ${PORTAL_METRICS.pluginWallets} Wallets`,
       },
       {
-        k: '三段核销',
-        v: '放款→结汇→Stage 3 回单',
+        k: '核对顺序',
+        v: '放款→结汇→银行回单',
         enK: '3-Stage Audit',
-        enV: 'Payout → FX → Stage 3 Receipt',
+        enV: 'Payout → FX → Bank receipt',
       },
-      { k: '防重复机制', v: 'Shopify+PayPal/Stripe', enK: 'De-duplication', enV: 'Shopify + PayPal / Stripe' },
-      { k: '主体归档', v: '多主体隔离防串账', enK: 'Entity Archive', enV: 'Multi-Entity Isolation' },
+      { k: '避免重复计算', v: 'Shopify+PayPal/Stripe', enK: 'De-duplication', enV: 'Shopify + PayPal / Stripe' },
+      { k: '多家公司', v: '分开存，不混账', enK: 'Entity Archive', enV: 'Multi-Entity Isolation' },
     ],
   },
   {
     id: 'engines',
-    title: `${PORTAL_METRICS.pluginEngines} 大确定性算税引擎`,
-    enTitle: `${PORTAL_METRICS.pluginEngines} Deterministic Tax Engines`,
+    title: `${PORTAL_METRICS.pluginEngines} 项算税`,
+    enTitle: `${PORTAL_METRICS.pluginEngines} Tax Calculations`,
     tag: 'dsh-fintax',
     kind: 'image',
     img: assetUrl('/media/showcase/calc-engines.webp'),
-    caption: `界面示意图采自早期历史版本快照（现网插件已升级至 ${PORTAL_METRICS.pluginEngines} 大确定性算税引擎）`,
-    enCaption: `UI preview captured from an earlier historical snapshot (live plugin upgraded to ${PORTAL_METRICS.pluginEngines} deterministic tax engines)`,
+    caption: `截图来自早期版本，现在有 ${PORTAL_METRICS.pluginEngines} 项算税`,
+    enCaption: `Screenshot from an earlier version. The plugin now has ${PORTAL_METRICS.pluginEngines} tax calculations`,
     group: 'plugin',
     metrics: [
       {
-        k: '引擎数量',
-        v: `${PORTAL_METRICS.pluginEngines} 个引擎 / ${PORTAL_METRICS.pluginTools} 工具 / ${PORTAL_METRICS.pluginSkills} 技能`,
+        k: '算税项目',
+        v: `${PORTAL_METRICS.pluginEngines} 项`,
         enK: 'Engine Suite',
         enV: `${PORTAL_METRICS.pluginEngines} Engines / ${PORTAL_METRICS.pluginTools} Tools / ${PORTAL_METRICS.pluginSkills} Skills`,
       },
-      { k: '运行时依赖', v: '0 第三方依赖 · 纯 ESM', enK: 'Runtime Deps', enV: 'Zero 3rd-Party · Pure ESM' },
-      { k: '开源协议', v: 'MIT · 持续迭代', enK: 'License', enV: 'MIT · Actively Maintained' },
+      { k: '第三方组件', v: '不依赖', enK: '3rd-Party Parts', enV: 'None' },
+      { k: '开源协议', v: 'MIT，免费用', enK: 'License', enV: 'MIT · Actively Maintained' },
       { k: '安装渠道', v: 'GitHub / npm / DSH 市场', enK: 'Distribution', enV: 'GitHub / npm / DSH Market' },
     ],
   },
   {
     id: 'e2e',
-    title: 'DSH 客户端实机算税',
+    title: '桌面版实际画面',
     enTitle: 'DSH Desktop E2E Run',
     tag: 'dsh-fintax',
     kind: 'image',
     img: assetUrl('/media/showcase/e2e-tax.webp'),
     group: 'plugin',
     metrics: [
-      { k: '运行环境', v: 'DSH Desktop 侧栏', enK: 'Environment', enV: 'DSH Desktop Sidebar' },
-      { k: '无网可用', v: '免配 IMA 离线运行', enK: 'Offline Ready', enV: 'Runs Offline w/o IMA' },
+      { k: '运行环境', v: 'DSH 桌面版侧栏', enK: 'Environment', enV: 'DSH Desktop Sidebar' },
+      { k: '没网时', v: '照样能用', enK: 'Offline Ready', enV: 'Runs Offline w/o IMA' },
       { k: '导出格式', v: 'HTML/PDF/MD/CSV', enK: 'Export Formats', enV: 'HTML / PDF / MD / CSV' },
     ],
   },
   {
     id: 'diag02a',
-    title: 'IMA 四层口径全景图 02A',
+    title: '四层对账图 02A',
     enTitle: 'IMA 4-Layer Bridge 02A',
     tag: 'IMA 知识库',
     enTag: 'IMA KB',
@@ -128,29 +129,29 @@ const SCENES: WorkbenchScene[] = [
     group: 'ima',
     metrics: [
       {
-        k: '全库规模',
-        v: `${PORTAL_METRICS.imaModules} 模块 / ${PORTAL_METRICS.imaTotalDocs} 条内容`,
+        k: '内容数量',
+        v: `${PORTAL_METRICS.imaTotalDocs} 条`,
         enK: 'KB Scale',
         enV: `${PORTAL_METRICS.imaModules} Modules / ${PORTAL_METRICS.imaTotalDocs} Items`,
       },
       {
         k: 'Excel 底稿',
-        v: `${PORTAL_METRICS.imaWorkbooks} 本 / ${PORTAL_METRICS.imaWorksheets} 工作表`,
+        v: `${PORTAL_METRICS.imaWorkbooks} 本`,
         enK: 'Excel Workbooks',
         enV: `${PORTAL_METRICS.imaWorkbooks} Books / ${PORTAL_METRICS.imaWorksheets} Sheets`,
       },
       {
-        k: '重算验证',
-        v: `${PORTAL_METRICS.imaFormulas} 公式 / 0 漂移`,
+        k: '公式数量',
+        v: PORTAL_METRICS.imaFormulas,
         enK: 'Formula Audit',
-        enV: `${PORTAL_METRICS.imaFormulas} Formulas / 0 Drift`,
+        enV: `${PORTAL_METRICS.imaFormulas} Formulas`,
       },
-      { k: '更新机制', v: '10 项政策金丝雀追踪', enK: 'Policy Watch', enV: '10 Policy Canaries' },
+      { k: '政策跟踪', v: '10 项持续跟踪', enK: 'Policy Watch', enV: '10 Policy Canaries' },
     ],
   },
   {
     id: 'diag25a',
-    title: '出口税收待遇判断树 25A',
+    title: '出口税务判断图 25A',
     enTitle: 'Export Tax Decision Tree 25A',
     tag: 'IMA 知识库',
     enTag: 'IMA KB',
@@ -159,16 +160,16 @@ const SCENES: WorkbenchScene[] = [
     group: 'ima',
     metrics: [
       {
-        k: '官源税号',
-        v: `${PORTAL_METRICS.imaHsCodes} / ${PORTAL_METRICS.imaHsCodes} 零差异`,
+        k: '退税调整税号',
+        v: `${PORTAL_METRICS.imaHsCodes} 项，按官方附件核对`,
         enK: 'Verified HS Codes',
-        enV: `${PORTAL_METRICS.imaHsCodes} / ${PORTAL_METRICS.imaHsCodes} Zero-Diff`,
+        enV: `${PORTAL_METRICS.imaHsCodes}, checked against official annexes`,
       },
-      { k: '原版 PDF', v: '财政部 2026#2 & #29', enK: 'Official PDFs', enV: 'MOF Notices 2026#2 & #29' },
-      { k: '稽查铁案', v: '10 起官源案例矩阵', enK: 'Audit Cases', enV: '10 Official Audit Cases' },
+      { k: '官方原件', v: '2026 年第 2 号、第 29 号', enK: 'Official PDFs', enV: 'MOF Notices 2026#2 & #29' },
+      { k: '税案复盘', v: '10 起公开案例', enK: 'Audit Cases', enV: '10 Official Audit Cases' },
       {
-        k: '免费橱窗',
-        v: `${PORTAL_METRICS.imaFreePublicGuides} 篇公开问答免会员`,
+        k: '免费区',
+        v: `${PORTAL_METRICS.imaFreePublicGuides} 篇`,
         enK: 'Free Showcase',
         enV: `${PORTAL_METRICS.imaFreePublicGuides} Free Public Guides`,
       },
@@ -237,9 +238,9 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
             }}
           >
             {[
-              { id: 'sandbox', label: lang === 'zh' ? '合规沙盘' : 'Sandbox', idx: 0 },
-              { id: 'plugin', label: 'dsh-fintax', idx: 1 },
-              { id: 'ima', label: lang === 'zh' ? 'IMA 知识库' : 'IMA KB', idx: 4 },
+              { id: 'sandbox', label: lang === 'zh' ? '试算' : 'Sandbox', idx: 0 },
+              { id: 'plugin', label: lang === 'zh' ? '插件' : 'Plugin', idx: 1 },
+              { id: 'ima', label: lang === 'zh' ? '知识库' : 'IMA KB', idx: 4 },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -276,7 +277,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
                 gap: '5px',
               }}
             >
-              {lang === 'zh' ? '免安装实机版 ↗' : 'Open Web App ↗'}
+              {lang === 'zh' ? '打开网页版 ↗' : 'Open Web App ↗'}
             </a>
             <button
               type="button"
@@ -294,7 +295,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
                 gap: '5px',
               }}
             >
-              <Terminal size={11} /> CLI
+              <Terminal size={11} /> {lang === 'zh' ? '安装命令' : 'CLI'}
             </button>
             <button
               type="button"
@@ -312,7 +313,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
                 gap: '5px',
               }}
             >
-              <QrCode size={11} /> IMA
+              <QrCode size={11} /> {lang === 'zh' ? '知识库' : 'IMA'}
             </button>
           </div>
         </div>
@@ -322,20 +323,20 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
             href={`./workbench.html?lang=${lang}&theme=${theme}`}
             className="wb-mobile-cta"
           >
-            {lang === 'zh' ? '免安装离线实机版 ↗' : 'Open Web App ↗'}
+            {lang === 'zh' ? '打开网页版 ↗' : 'Open Web App ↗'}
           </a>
           <button type="button" className="wb-mobile-chip" onClick={onCopyCli}>
-            <Terminal size={11} /> CLI
+            <Terminal size={11} /> {lang === 'zh' ? '安装命令' : 'CLI'}
           </button>
           <button type="button" className="wb-mobile-chip ima" onClick={onOpenQr}>
-            <QrCode size={11} /> IMA
+            <QrCode size={11} /> {lang === 'zh' ? '知识库' : 'IMA'}
           </button>
         </div>
 
-        <div className="wb-main">
+        <div className="wb-main" data-lenis-prevent>
           <aside className="wb-col wb-col-left">
             <div style={{ fontSize: '10.5px', color: '#71717a', marginBottom: '8px', fontWeight: 600 }}>
-              {lang === 'zh' ? 'SCENES / 实景视图' : 'SCENES / LIVE VIEWS'}
+              {lang === 'zh' ? '看什么' : 'SCENES / LIVE VIEWS'}
             </div>
             {SCENES.map((s, idx) => (
               <button
@@ -382,13 +383,13 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 600 }}>
                       {lang === 'zh'
-                        ? '双指针合规雷达 × 四层口径月度桥接试算'
-                        : 'Dual Compliance Radar × Monthly 4-Layer Bridge'}
+                        ? '收入到哪条线，钱到手多少'
+                        : 'Which line you reach, what you keep'}
                     </div>
                     <div style={{ fontSize: '11px', color: '#9ca3af', marginTop: '2px' }}>
                       {lang === 'zh'
-                        ? '拖动右侧滑块，体验 500 万一般纳税人警戒与 7,500 万核定小微崖（15万→80万）'
-                        : 'Drag inspector sliders to test 5M VAT threshold & 75M CIT cliff'}
+                        ? '拖动滑块，看离 500 万登记线、7,500 万利润线多远，扣完费还剩多少'
+                        : 'Drag the sliders to see how far you are from the ¥5M and ¥75M lines, and what is left after fees'}
                     </div>
                   </div>
                   <span
@@ -397,42 +398,43 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
                       fontSize: '10.5px',
                       padding: '3px 8px',
                       borderRadius: '999px',
+                      whiteSpace: 'nowrap',
                       background: overCliff ? 'rgba(255,84,38,0.2)' : 'rgba(163,190,114,0.16)',
                       color: overCliff ? '#ff7a52' : '#cbe39b',
                     }}
                   >
                     {overCliff
                       ? lang === 'zh'
-                        ? 'P0 · 触发 7,500 万崖'
-                        : 'P0 · Over ¥75M CIT Cliff'
+                        ? '超过 7,500 万，全部利润按 25% 算'
+                        : 'Over ¥75M line'
                       : overVat500
                         ? lang === 'zh'
-                          ? 'P1 · 超过 500 万一般纳税人线'
-                          : 'P1 · Over ¥5M VAT Line'
+                          ? '超过 500 万登记线'
+                          : 'Over ¥5M line'
                         : lang === 'zh'
-                          ? 'NORMAL · 区间内'
-                          : 'NORMAL · Within Threshold'}
+                          ? '两条线都没到'
+                          : 'Below both lines'}
                   </span>
                 </div>
 
                 {/* Olive-Green Braun LCD Readouts */}
                 <div className="wb-lcd-strip">
                   <div className="wb-lcd-cell">
-                    <small>{lang === 'zh' ? '500万 一般纳税人参考' : '¥5M General VAT Ref'}</small>
+                    <small>{lang === 'zh' ? '500 万登记线' : '¥5M General VAT Ref'}</small>
                     <strong style={{ color: overVat500 ? '#ff8b66' : '#cbe39b' }}>
                       {vatPct}% ({lang === 'zh' ? `${annualWan}万` : fmtCnyEn(annualWan)})
                     </strong>
                   </div>
                   <div className="wb-lcd-cell">
-                    <small>{lang === 'zh' ? '7,500万 4%核定小微崖' : '¥75M 4% CIT Cliff'}</small>
+                    <small>{lang === 'zh' ? '7,500 万利润线（4% 核定）' : '¥75M Profit Line (4% deemed)'}</small>
                     <strong style={{ color: overCliff ? '#ff8b66' : '#cbe39b' }}>
                       {cliffPct}% · {lang === 'zh' ? `税 ${estCitWan.toFixed(1)}万` : `Tax ${fmtCnyEn(estCitWan)}`}
                     </strong>
                   </div>
                   <div className="wb-lcd-cell">
-                    <small>{lang === 'zh' ? '月度净回款率 / 口径桥平' : 'Net Payout / Reconciled'}</small>
+                    <small>{lang === 'zh' ? '扣完费到手比例' : 'Net Payout'}</small>
                     <strong>
-                      {Math.max(0, 100 - feePct - transitPct)}% · {lang === 'zh' ? '差额 ¥0.00' : 'Diff ¥0.00'}
+                      {Math.max(0, 100 - feePct - transitPct)}%
                     </strong>
                   </div>
                 </div>
@@ -488,8 +490,8 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
 
                 <div style={{ fontSize: '10.5px', color: '#71717a', fontFamily: 'var(--f-mono)' }}>
                   {lang === 'zh'
-                    ? '* 演示用公开法定阈值与口径模型，不构成正式税务申报或鉴证意见；完整多主体联动底稿见 IMA 知识库。'
-                    : '* Illustrative statutory thresholds & 4-layer model only; not formal tax or audit advice. Full multi-entity workbooks in IMA KB.'}
+                    ? '只用来演示，不能当报税依据。'
+                    : 'For demonstration only. Not a basis for tax filing.'}
                 </div>
               </div>
             )}
@@ -499,10 +501,10 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
             <div style={{ fontSize: '10.5px', color: '#71717a', marginBottom: '10px', fontWeight: 600 }}>
               {scene.kind === 'sandbox'
                 ? lang === 'zh'
-                  ? 'SANDBOX / 交互参数'
+                  ? '拖动看变化'
                   : 'SANDBOX / PARAMETERS'
                 : lang === 'zh'
-                  ? 'VERIFIED SPECS / 实盘指标'
+                  ? '说明'
                   : 'VERIFIED SPECS'}
             </div>
 
@@ -510,7 +512,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', color: '#a1a1aa' }}>
-                    <span>{lang === 'zh' ? '年化营收规模' : 'Annual Revenue'}</span>
+                    <span>{lang === 'zh' ? '一年销售额' : 'Annual Revenue'}</span>
                     <strong style={{ fontFamily: 'var(--f-mono)', color: '#fafafa' }}>
                       {lang === 'zh' ? `${annualWan} 万` : fmtCnyEn(annualWan)}
                     </strong>
@@ -528,7 +530,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
 
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', color: '#a1a1aa' }}>
-                    <span>{lang === 'zh' ? '平台佣金/广告扣费' : 'Platform & Ad Fees'}</span>
+                    <span>{lang === 'zh' ? '佣金和广告费占比' : 'Platform & Ad Fees'}</span>
                     <strong style={{ fontFamily: 'var(--f-mono)', color: '#fafafa' }}>{feePct}%</strong>
                   </span>
                   <input
@@ -543,7 +545,7 @@ export const FinTaxWorkbench = forwardRef<HTMLElement, FinTaxWorkbenchProps>(
 
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', color: '#a1a1aa' }}>
-                    <span>{lang === 'zh' ? '跨月在途资金占比' : 'Cross-Month In-Transit'}</span>
+                    <span>{lang === 'zh' ? '还没到账的占比' : 'Cross-Month In-Transit'}</span>
                     <strong style={{ fontFamily: 'var(--f-mono)', color: '#fafafa' }}>{transitPct}%</strong>
                   </span>
                   <input

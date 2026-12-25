@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "toolbox:offline": "node scripts/build-toolbox.mjs",
+    "test:tools": "node scripts/test-toolbox.mjs",
+    "test:browser": "node scripts/test-toolbox-browser.mjs",
     "sync:metrics": "node scripts/sync-portal-metrics.mjs",
     "check:metrics": "node scripts/sync-portal-metrics.mjs --check",
     "sync:engine": "node scripts/sync-fintax-engine.mjs",
@@ -16,6 +19,7 @@
   "dependencies": {
     "lenis": "^1.3.1",
     "lucide-react": "^0.511.0",
+    "qrcode-generator": "1.4.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "three": "^0.176.0"

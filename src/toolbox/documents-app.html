@@ -1,0 +1,2157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FinTax · 出口批次资料催补表（离线版）</title>
+<style>
+:root {
+  --paper: #f5f6f2;
+  --ink: #142f30;
+  --muted: #506866;
+  --green: #096753;
+  --green-dark: #073f39;
+  --mint: #c6f1ba;
+  --line: #d6dfdb;
+  --surface: #ffffff;
+  --red: #ae4835;
+  --red-bg: #fceee9;
+  --amber: #9b5908;
+  --amber-bg: #fdf4e3;
+  --blue: #225c73;
+  --blue-bg: #eaf3f7;
+  --slate: #4d6268;
+  --slate-bg: #edf2f3;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button, input, select, textarea { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+button {
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 34px; padding: 6px 12px; background: #fff; border: 1px solid #cbd6d1;
+  border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+button:hover:not(:disabled) { background: #edf5ef; }
+button:disabled { opacity: .46; cursor: not-allowed; }
+button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+button.primary:hover:not(:disabled) { background: #09493f; }
+button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+button.danger:hover:not(:disabled) { background: #8e3828; }
+button.ghost { border-color: transparent; background: transparent; color: var(--green); }
+button.mini { min-height: 26px; padding: 2px 8px; font-size: 12px; border-radius: 6px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #509c84; outline-offset: 1px;
+}
+h1, h2, h3, p { margin: 0; }
+header, main { max-width: 1320px; width: 94%; margin: auto; }
+header {
+  min-height: 60px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0;
+}
+.brand { display: flex; align-items: center; gap: 9px; font: 700 20px "Segoe UI", sans-serif; letter-spacing: -.5px; }
+.brand small { border-left: 1px solid #bccbc5; padding-left: 12px; font: 500 13px "Microsoft YaHei UI", sans-serif; color: var(--muted); letter-spacing: 0; }
+.safe-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill-safe {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+  color: var(--green); background: #e8f3ee; padding: 4px 10px; border-radius: 999px;
+}
+.pill-warn { color: var(--amber); background: var(--amber-bg); }
+.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 18px 0 14px; }
+h1 { font-size: 26px; letter-spacing: -.8px; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.control-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; margin-bottom: 14px;
+}
+.control-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.inline-field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.inline-field { min-width: 0; max-width: 100%; }
+.inline-field input[type="file"] { min-width: 0; max-width: 100%; }
+[hidden] { display: none !important; }
+.inline-field input, .inline-field select {
+  height: 32px; padding: 0 9px; border: 1px solid #cfdbd6; border-radius: 7px;
+  background: #f8faf7; color: var(--ink); font-size: 13px; font-weight: 600;
+}
+.notice-bar {
+  background: #eef4f1; border: 1px solid #cfe0d8; border-radius: 10px;
+  padding: 9px 14px; font-size: 12px; color: #36524e; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap;
+}
+#storage-status { white-space: nowrap; color: var(--green); font-weight: 600; }
+.notice-bar strong { color: var(--ink); }
+.dashboard { display: grid; grid-template-columns: 1.25fr 1fr 1fr 0.9fr; gap: 12px; margin-bottom: 14px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.kpi.primary-kpi { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.kpi-title { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.primary-kpi .kpi-title { color: #cce5dc; }
+.kpi-nums { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.kpi-big { font-size: 28px; font-weight: 700; line-height: 1.15; }
+.primary-kpi .kpi-big { color: var(--mint); }
+.kpi-subnums { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.primary-kpi .kpi-subnums { color: #d7ebe3; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left;
+  font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #f1f5f3;
+  border: 1px solid #d5e0db; color: var(--ink); cursor: pointer; min-height: 24px;
+}
+.chip:hover { background: #e3efe9; }
+.chip.chip-red { background: var(--red-bg); border-color: #ebc9be; color: var(--red); }
+.chip.chip-amber { background: var(--amber-bg); border-color: #eed6b0; color: var(--amber); }
+.chip.chip-slate { background: var(--slate-bg); border-color: #cfdbe0; color: var(--slate); }
+.chip.active { outline: 2px solid var(--green); font-weight: 700; }
+.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.tabs-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); background: #fafbf9;
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  min-height: 32px; padding: 4px 11px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+}
+.tab:hover { background: #ecf2ee; }
+.tab.active { background: var(--green); color: #fff; }
+.tab .cnt { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(20,47,48,.09); }
+.tab.active .cnt { background: rgba(255,255,255,.24); color: #fff; }
+.tab.tab-overdue.active { background: var(--red); }
+.tab.tab-near.active { background: var(--amber); }
+.tab.tab-missing.active { background: var(--slate); }
+.filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filters input, .filters select {
+  height: 32px; padding: 0 9px; border: 1px solid #cfdbd6; border-radius: 7px;
+  background: #fff; font-size: 13px; min-width: 110px;
+}
+.filters input[type="search"] { min-width: 185px; }
+.scroll { overflow-x: auto; max-height: 500px; overflow-y: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1120px; font-size: 13px; }
+th {
+  position: sticky; top: 0; z-index: 2; background: #edf1ed; color: #3e5753;
+  font-size: 12px; font-weight: 600; text-align: left; padding: 9px 10px;
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td { padding: 9px 10px; border-bottom: 1px solid #e9eeeb; vertical-align: middle; }
+td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: #f8fbf9; }
+.entity-tag { font-weight: 700; font-size: 12px; color: var(--green-dark); display: block; white-space: nowrap; }
+.entity-sub { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; }
+.batch-code { font-family: Consolas, "Segoe UI", monospace; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.note-line { font-size: 11px; color: var(--muted); margin-top: 2px; max-width: 240px; overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.b-overdue { background: var(--red-bg); color: var(--red); }
+.b-near_due { background: var(--amber-bg); color: var(--amber); }
+.b-pending_review { background: var(--blue-bg); color: var(--blue); }
+.b-done { background: #e5f3eb; color: var(--green); }
+.b-missing_date { background: var(--slate-bg); color: var(--slate); }
+.b-upcoming { background: #f0f3f1; color: #4f6662; }
+.b-late { background: #f9ead7; color: #8c4f04; }
+.b-return { background: var(--red-bg); color: var(--red); border: 1px solid #e8c3b8; }
+.row-actions { display: flex; gap: 4px; flex-wrap: nowrap; }
+.empty-state { padding: 34px 16px; text-align: center; color: var(--muted); }
+.storage-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding: 14px 2px 28px; font-size: 12px; color: var(--muted);
+}
+.toast {
+  position: fixed; right: 22px; bottom: 22px; background: var(--green-dark); color: #fff;
+  padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 12px 30px rgba(7,63,57,.28);
+  z-index: 999; max-width: 440px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .18s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.err { background: var(--red); }
+dialog {
+  padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px;
+  max-width: 680px; width: 94%; color: var(--ink); box-shadow: 0 24px 80px rgba(7,35,34,.3);
+}
+dialog::backdrop { background: rgba(14,35,34,.45); }
+dialog h2 { font-size: 18px; margin-bottom: 6px; }
+dialog textarea {
+  width: 100%; min-height: 170px; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 12px; margin: 10px 0; resize: vertical;
+}
+.dlg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.dlg-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.form-grid input, .form-grid select, .form-grid textarea {
+  min-height: 34px; padding: 6px 9px; border: 1px solid #cfdbd6; border-radius: 7px; font-size: 13px; color: var(--ink);
+}
+.form-grid .full { grid-column: 1 / -1; }
+.alert-box { padding: 9px 12px; border-radius: 8px; font-size: 12px; margin-top: 8px; white-space: pre-wrap; }
+.alert-err { background: var(--red-bg); color: var(--red); border: 1px solid #ecc6bc; }
+.alert-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #ebd2ad; }
+.alert-ok { background: #e8f4ed; color: var(--green); border: 1px solid #bedec9; }
+@media (max-width: 1120px) { .dashboard { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .dashboard { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+@media print {
+  .top-actions, .tabs-bar .filters, .row-actions, .storage-footer button, .toast { display: none !important; }
+  .scroll { max-height: none; overflow: visible; }
+  table { min-width: 0; font-size: 11px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#096753"/>
+      <path fill="#cdf2af" d="M6 6h17l-3 4H6zm0 6h13l-3 4H6zm0 6h7l-3 4H6z"/>
+    </svg>
+    FinTax<small>出口单证资料催补</small>
+  </div>
+  <div class="safe-badges">
+    <span class="pill-safe">完全离线 · 仅存本机浏览器</span>
+    <span class="pill-safe pill-warn">不读原始凭证</span>
+  </div>
+</header>
+
+<main>
+  <div class="hero-row">
+    <div>
+      <h1>出口批次资料催补表</h1>
+      <p class="sub">聚焦单证收齐进度：明确今天缺什么、找谁催、哪几批已补还没复核、哪些条目缺约定截止日。</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-add-item">＋ 新增条目</button>
+      <button id="btn-import">粘贴 / 导入</button>
+      <button id="btn-checklist" class="primary">催补清单 / 隔离导出</button>
+    </div>
+  </div>
+
+  <div class="control-strip">
+    <div class="control-group">
+      <label class="inline-field">基准日
+        <input type="date" id="base-date" aria-label="基准日">
+      </label>
+      <label class="inline-field">临近天数阈值
+        <input type="number" id="near-days" min="0" max="60" value="3" style="width:68px" aria-label="临近天数阈值">
+        <span>天</span>
+      </label>
+      <button class="mini" id="btn-date-reset">回到今天</button>
+    </div>
+    <div class="control-group">
+      <button class="mini" id="btn-backup-full">导出完整 JSON 备份</button>
+      <button class="mini" id="btn-restore-seed">恢复默认样例</button>
+      <button class="mini" id="btn-clear-all" style="color:#ae4835;border-color:#e2bbb2">清空全部数据</button>
+    </div>
+  </div>
+
+  <div class="alert-box alert-warn" id="sample-note" style="margin:0 0 14px" hidden>当前是虚构样例。新增或导入自己的记录时，样例会自动清除。</div>
+  <div class="alert-box alert-err" id="recovered-note" style="margin:0 0 14px" hidden>本机有读不出来的旧数据，原文已保留。<button type="button" class="mini" id="btn-recovered">下载原文</button> 用「清空全部数据」可一并删除。</div>
+  <div class="notice-bar">
+    <span><strong>日期口径红线：</strong>仅按用户填入的「约定截止日」计算，<strong>绝不推断或硬编码法定申报期限</strong>；截止当天归入「临近·今日到期」；「已提交/迟交已补」复核通过前记「待复核」。</span>
+    <span id="storage-status">已自动保存至本机浏览器</span>
+  </div>
+
+  <section class="dashboard" aria-label="决策看板">
+    <div class="kpi primary-kpi">
+      <div class="kpi-title"><span>1. 今天缺什么（未收齐）</span><span id="kpi-base-label"></span></div>
+      <div class="kpi-nums">
+        <span class="kpi-big" id="kpi-overdue">0</span>
+        <span style="font-size:13px;color:#d2e8df">件已逾期</span>
+      </div>
+      <div class="kpi-subnums">
+        <span>今日到期 <strong id="kpi-today">0</strong></span>
+        <span>临近（含今日） <strong id="kpi-near">0</strong></span>
+        <span>退回重交 <strong id="kpi-returned">0</strong></span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title"><span>2. 找谁（按责任人待补汇总）</span><span style="font-weight:400">点击筛选</span></div>
+      <div class="chips" id="kpi-owners"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title"><span>3. 已补还没复核</span><strong id="kpi-review-batches" style="color:#225c73">0 批 · 0 件</strong></div>
+      <div class="chips" id="kpi-review-list"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title"><span>4. 缺约定截止日（单列）</span><span style="color:#4d6268">不计逾期</span></div>
+      <div class="kpi-nums">
+        <span class="kpi-big" style="color:#4d6268" id="kpi-missing">0</span>
+        <span style="font-size:12px;color:#506866">件待补日期</span>
+      </div>
+      <div class="chips"><button class="chip chip-slate" id="btn-jump-missing">查看缺日期明细</button></div>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="tabs-bar">
+      <div class="tabs" role="tablist" aria-label="状态视图">
+        <button class="tab tab-overdue" data-tab="overdue" role="tab">逾期 <span class="cnt" id="cnt-overdue">0</span></button>
+        <button class="tab tab-near" data-tab="near_due" role="tab">临近 <span class="cnt" id="cnt-near_due">0</span></button>
+        <button class="tab" data-tab="pending_review" role="tab">待复核 <span class="cnt" id="cnt-pending_review">0</span></button>
+        <button class="tab" data-tab="done" role="tab">已完成 <span class="cnt" id="cnt-done">0</span></button>
+        <button class="tab tab-missing" data-tab="missing_date" role="tab">缺日期 <span class="cnt" id="cnt-missing_date">0</span></button>
+        <button class="tab" data-tab="upcoming" role="tab">未到期 <span class="cnt" id="cnt-upcoming">0</span></button>
+        <button class="tab active" data-tab="all" role="tab">全部 <span class="cnt" id="cnt-all">0</span></button>
+      </div>
+      <div class="filters">
+        <select id="filter-entity" aria-label="筛选企业"><option value="">全部企业</option></select>
+        <select id="filter-owner" aria-label="筛选责任人"><option value="">全部责任人</option></select>
+        <input type="search" id="filter-search" placeholder="搜索批次号 / 材料 / 备注" aria-label="搜索批次号或材料">
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>企业代号</th>
+            <th>批次号</th>
+            <th>材料 / 备注</th>
+            <th>责任人</th>
+            <th>约定截止日</th>
+            <th>提交状态</th>
+            <th>复核状态</th>
+            <th>判定结果</th>
+            <th>快捷操作</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div class="empty-state" id="empty-state" hidden>当前筛选条件下没有记录。</div>
+    </div>
+  </section>
+
+  <footer class="storage-footer">
+    <span><strong>数据保存位置与隐私说明：</strong>本工具零联网、零登录、不读取原始凭证/银行资料/身份信息、不自动发消息。全部数据仅保存在当前浏览器 <code>localStorage</code>（键名：<code>fintax.export_docs_tracker.v1</code>），清除浏览器缓存或换用浏览器将丢失数据，建议定期使用「导出完整 JSON 备份」。</span>
+    <span id="row-count-note"></span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg-import">
+  <h2>粘贴或导入单证资料</h2>
+  <p class="sub">支持从 Excel 直接粘贴（制表符分隔，可带表头或按 7 列顺序），也支持上传 CSV / JSON 文件。重复键为「企业代号 + 批次号 + 材料」。</p>
+  <div class="dlg-between">
+    <label class="inline-field">选择文件（CSV / JSON）
+      <input type="file" id="import-file" accept=".csv,.json,.txt,.tsv">
+    </label>
+    <label class="inline-field">重复项处理
+      <select id="import-dup-mode">
+        <option value="skip">跳过重复（默认安全）</option>
+        <option value="overwrite">覆盖更新台账记录</option>
+      </select>
+    </label>
+  </div>
+  <textarea id="import-text" spellcheck="false" placeholder="示例（7列，Tab 或逗号分隔）：&#10;企业代号&#9;批次号&#9;材料&#9;责任人&#9;约定截止日&#9;提交状态&#9;复核状态&#10;ENT-ALPHA&#9;EXP-2027-0109&#9;出口报关单&#9;林晨&#9;2027-01-12&#9;未提交&#9;待复核"></textarea>
+  <div id="import-feedback"></div>
+  <div class="dlg-footer">
+    <button id="btn-import-preview">预检并检测重复</button>
+    <button id="btn-import-cancel">取消</button>
+    <button id="btn-import-apply" class="primary" disabled>确认导入</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-item">
+  <h2 id="dlg-item-title">新增条目</h2>
+  <form id="form-item" method="dialog">
+    <div class="form-grid">
+      <label>企业代号 *<input id="f-entityCode" required placeholder="如 ENT-ALPHA"></label>
+      <label>企业名称（可选）<input id="f-entityName" placeholder="如 华东星海贸易"></label>
+      <label>批次号 *<input id="f-batchNo" required placeholder="如 EXP-2026-1201"></label>
+      <label>责任人 *<input id="f-owner" required placeholder="如 林晨"></label>
+      <label class="full">材料 *<input id="f-material" required placeholder="如 海运提单（B/L）"></label>
+      <label>约定截止日（可空）<input type="date" id="f-dueDate"></label>
+      <label>实际提交日（可空）<input type="date" id="f-actualSubmitDate"></label>
+      <label>提交状态<select id="f-submitStatus"><option>未提交</option><option>已提交</option><option>迟交已补</option></select></label>
+      <label>复核状态<select id="f-reviewStatus"><option>待复核</option><option>已通过</option><option>复核退回</option></select></label>
+      <label class="full">备注 / 退回说明<textarea id="f-note" style="min-height:64px"></textarea></label>
+    </div>
+    <div id="item-form-error"></div>
+    <div class="dlg-footer">
+      <button type="button" id="btn-item-delete" style="color:#ae4835;margin-right:auto" hidden>删除条目</button>
+      <button type="button" id="btn-item-cancel">取消</button>
+      <button type="submit" class="primary">保存条目</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-return">
+  <h2>复核退回说明</h2>
+  <p class="sub" id="return-target-label"></p>
+  <textarea id="return-reason" style="min-height:90px" placeholder="请填写退回原因（例如：发票抬头与合同不一致、缺少封条号）"></textarea>
+  <div id="return-error"></div>
+  <div class="dlg-footer">
+    <button id="btn-return-cancel">取消</button>
+    <button id="btn-return-confirm" class="danger">确认退回</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-export">
+  <h2>催补清单与企业隔离导出</h2>
+  <p class="sub">严格按所选单个企业生成，文字里提到台账内其他企业时会提醒；不自动发送消息。</p>
+  <div class="dlg-between">
+    <label class="inline-field">目标企业
+      <select id="export-entity"></select>
+    </label>
+    <label class="inline-field">
+      <input type="checkbox" id="export-include-review" checked>
+      催补清单包含「已补待复核」
+    </label>
+    <label class="inline-field">
+      <input type="checkbox" id="export-only-incomplete" checked>
+      CSV 仅导出未完成
+    </label>
+  </div>
+  <textarea id="export-preview" readonly aria-label="催补清单预览"></textarea>
+  <div id="export-feedback"></div>
+  <div class="dlg-footer">
+    <button id="btn-copy-checklist" class="primary">一键复制催补清单</button>
+    <button id="btn-dl-txt">下载清单 TXT</button>
+    <button id="btn-dl-csv">导出该企业 CSV</button>
+    <button id="btn-dl-json">导出该企业 JSON</button>
+    <button id="btn-export-close">关闭</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-clear">
+  <h2>确认清空全部数据？</h2>
+  <p class="sub" style="margin-top:6px">此操作将清空当前浏览器本地保存的所有企业条目（无法撤销）。建议先导出 JSON 备份。</p>
+  <div class="alert-box alert-warn" id="clear-summary"></div>
+  <div class="dlg-footer">
+    <button id="btn-clear-cancel">取消，保留数据</button>
+    <button id="btn-clear-confirm" class="danger">我已确认，清空全部数据</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+(() => {
+/* === src/core_logic.js === */
+// 纯逻辑核心模块：日期运算、字段校验、状态判定、决策看板聚合、去重键
+const STORAGE_KEY = 'fintax.export_docs_tracker.v1';
+const SCHEMA_VERSION = 1;
+const SUBMIT_STATUSES = ['未提交', '已提交', '迟交已补'];
+const REVIEW_STATUSES = ['待复核', '已通过', '复核退回'];
+const SUBMITTED_SET = new Set(['已提交', '迟交已补']);
+
+const DISCLAIMER =
+  '内部核对 · 仅按用户填写的约定截止日计算，不推断法定申报期限 · 不含原始凭证、银行资料或身份信息，不自动发送消息';
+const disclaimerFor = (sample) => (sample ? '虚构样例 / ' : '') + DISCLAIMER;
+
+const CATEGORY_META = {
+  overdue: { label: '逾期', short: '逾期' },
+  near_due: { label: '临近', short: '临近' },
+  pending_review: { label: '待复核', short: '待复核' },
+  done: { label: '已完成', short: '已完成' },
+  missing_date: { label: '缺日期', short: '缺日期' },
+  upcoming: { label: '未到期', short: '未到期' },
+};
+
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function isValidYMD(str) {
+  if (typeof str !== 'string') return false;
+  const s = str.trim();
+  const m = DATE_RE.exec(s);
+  if (!m) return false;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  if (y < 2000 || y > 2099 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+
+function dateToDayNum(ymd) {
+  if (!isValidYMD(ymd)) return null;
+  const [y, mo, d] = ymd.trim().split('-').map(Number);
+  return Math.floor(Date.UTC(y, mo - 1, d) / 86400000);
+}
+
+function dayNumToDate(dayNum) {
+  const dt = new Date(dayNum * 86400000);
+  const y = dt.getUTCFullYear();
+  const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return `${y}-${mo}-${d}`;
+}
+
+function addDays(ymd, days) {
+  const n = dateToDayNum(ymd);
+  if (n === null) return '';
+  return dayNumToDate(n + Number(days || 0));
+}
+
+function diffDays(targetYmd, baseYmd) {
+  const t = dateToDayNum(targetYmd);
+  const b = dateToDayNum(baseYmd);
+  if (t === null || b === null) return null;
+  return t - b;
+}
+
+function todayYMD() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// Excel 复制出来常是 2026/12/5，统一成 2026-12-05。认不出的原样保留，交给校验报错。
+function normalizeDate(val) {
+  const text = normalizeText(val);
+  const m = /^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/.exec(text);
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : text;
+}
+
+// 全角「商户Ａ」和半角「商户A」是同一家。
+function normalizeCode(val) {
+  return normalizeText(normalizeText(val).normalize('NFKC')).toUpperCase();
+}
+
+function normalizeText(val) {
+  return String(val ?? '').replace(/\u0000/g, '').trim();
+}
+
+function makeItemKey(item) {
+  const ent = normalizeCode(item.entityCode);
+  const batch = normalizeCode(item.batchNo);
+  const mat = normalizeText(item.material).normalize('NFKC');
+  return `${ent}||${batch}||${mat}`;
+}
+
+function normalizeItem(raw, fallbackEntityNames = {}) {
+  const entityCode = normalizeCode(raw.entityCode);
+  const rawName = normalizeText(raw.entityName);
+  return {
+    entityCode,
+    entityName: rawName || fallbackEntityNames[entityCode] || '',
+    batchNo: normalizeText(raw.batchNo),
+    material: normalizeText(raw.material),
+    owner: normalizeText(raw.owner),
+    dueDate: normalizeDate(raw.dueDate),
+    submitStatus: normalizeText(raw.submitStatus) || '未提交',
+    reviewStatus: normalizeText(raw.reviewStatus) || '待复核',
+    actualSubmitDate: normalizeDate(raw.actualSubmitDate),
+    note: normalizeText(raw.note),
+  };
+}
+
+function validateItem(raw, rowLabel = '') {
+  const prefix = rowLabel ? `${rowLabel}：` : '';
+  const errors = [];
+  const item = normalizeItem(raw);
+
+  if (!item.entityCode) errors.push(`${prefix}缺少「企业代号」`);
+  if (!item.batchNo) errors.push(`${prefix}缺少「批次号」`);
+  if (!item.material) errors.push(`${prefix}缺少「材料」`);
+  if (!item.owner) errors.push(`${prefix}缺少「责任人」`);
+
+  if (item.dueDate && !isValidYMD(item.dueDate)) {
+    errors.push(`${prefix}「约定截止日」格式无效（${item.dueDate}），请使用 YYYY-MM-DD`);
+  }
+  if (item.actualSubmitDate && !isValidYMD(item.actualSubmitDate)) {
+    errors.push(`${prefix}「实际提交日」格式无效（${item.actualSubmitDate}），请使用 YYYY-MM-DD`);
+  }
+  if (!SUBMIT_STATUSES.includes(item.submitStatus)) {
+    errors.push(`${prefix}「提交状态」不合法（${item.submitStatus}），可选：${SUBMIT_STATUSES.join('/')}`);
+  }
+  if (!REVIEW_STATUSES.includes(item.reviewStatus)) {
+    errors.push(`${prefix}「复核状态」不合法（${item.reviewStatus}），可选：${REVIEW_STATUSES.join('/')}`);
+  }
+  if (item.submitStatus === '未提交' && item.reviewStatus === '已通过') {
+    errors.push(`${prefix}状态冲突：「未提交」不能标记为「已通过」`);
+  }
+  return { valid: errors.length === 0, errors, item };
+}
+
+/**
+ * 核心状态判定铁律：
+ * 1. 已完成：提交 ∈ {已提交, 迟交已补} 且 复核 === 已通过
+ * 2. 待复核：提交 ∈ {已提交, 迟交已补} 且 复核 === 待复核（绝不算完成）
+ * 3. 未收齐（未提交 或 复核退回）：
+ *    - 无有效约定截止日 → 缺日期（绝不计逾期）
+ *    - 约定截止日 < 基准日 → 逾期
+ *    - 基准日 <= 约定截止日 <= 基准日 + 临近天数 → 临近（=== 基准日 标 isDueToday，不计逾期）
+ *    - > 基准日 + 临近天数 → 未到期
+ */
+function classifyItem(item, baseDate, nearDays = 3) {
+  const safeNear = Math.max(0, Math.min(60, Number.isFinite(Number(nearDays)) ? Math.floor(Number(nearDays)) : 3));
+  const submit = normalizeText(item.submitStatus) || '未提交';
+  const review = normalizeText(item.reviewStatus) || '待复核';
+  const due = normalizeText(item.dueDate);
+  const actual = normalizeText(item.actualSubmitDate);
+  const hasValidDue = Boolean(due && isValidYMD(due));
+  const hasSubmitted = SUBMITTED_SET.has(submit);
+  const isLate = submit === '迟交已补' || Boolean(hasValidDue && actual && isValidYMD(actual) && dateToDayNum(actual) > dateToDayNum(due));
+  const isReturned = review === '复核退回';
+  const statusConflict = !hasSubmitted && review === '已通过';
+
+  if (hasSubmitted && review === '已通过') {
+    return {
+      category: 'done',
+      isDone: true,
+      isPendingReview: false,
+      isUncollected: false,
+      isDueToday: false,
+      isLate,
+      isReturned: false,
+      statusConflict: false,
+      daysDiff: hasValidDue ? diffDays(due, baseDate) : null,
+      detailText: isLate ? '迟交归档' : '已通过',
+    };
+  }
+
+  if (hasSubmitted && review === '待复核') {
+    return {
+      category: 'pending_review',
+      isDone: false,
+      isPendingReview: true,
+      isUncollected: false,
+      isDueToday: false,
+      isLate,
+      isReturned: false,
+      statusConflict: false,
+      daysDiff: hasValidDue ? diffDays(due, baseDate) : null,
+      detailText: isLate ? '迟交已补 · 待复核' : '已提交 · 待复核',
+    };
+  }
+
+  // 未收齐：未提交 或 复核退回（以及状态冲突防漏）
+  if (!hasValidDue) {
+    return {
+      category: 'missing_date',
+      isDone: false,
+      isPendingReview: false,
+      isUncollected: true,
+      isDueToday: false,
+      isLate,
+      isReturned,
+      statusConflict,
+      daysDiff: null,
+      detailText: isReturned ? '退回 · 缺约定日' : '缺约定截止日',
+    };
+  }
+
+  const delta = diffDays(due, baseDate);
+  if (delta < 0) {
+    return {
+      category: 'overdue',
+      isDone: false,
+      isPendingReview: false,
+      isUncollected: true,
+      isDueToday: false,
+      isLate,
+      isReturned,
+      statusConflict,
+      daysDiff: delta,
+      detailText: `${isReturned ? '退回 · ' : ''}逾期 ${Math.abs(delta)} 天`,
+    };
+  }
+  if (delta <= safeNear) {
+    return {
+      category: 'near_due',
+      isDone: false,
+      isPendingReview: false,
+      isUncollected: true,
+      isDueToday: delta === 0,
+      isLate,
+      isReturned,
+      statusConflict,
+      daysDiff: delta,
+      detailText: delta === 0
+        ? (isReturned ? '退回 · 今日到期' : '今日到期')
+        : `${isReturned ? '退回 · ' : ''}剩 ${delta} 天`,
+    };
+  }
+  return {
+    category: 'upcoming',
+    isDone: false,
+    isPendingReview: false,
+    isUncollected: true,
+    isDueToday: false,
+    isLate,
+    isReturned,
+    statusConflict,
+    daysDiff: delta,
+    detailText: `${isReturned ? '退回 · ' : ''}剩 ${delta} 天`,
+  };
+}
+
+function buildDashboard(items, baseDate, nearDays = 3) {
+  const counts = { overdue: 0, near_due: 0, due_today: 0, pending_review: 0, done: 0, missing_date: 0, upcoming: 0, returned: 0, total: items.length };
+  const ownerMap = new Map();
+  const reviewBatches = new Map();
+  const missingDateItems = [];
+
+  items.forEach((item) => {
+    const cls = classifyItem(item, baseDate, nearDays);
+    counts[cls.category] += 1;
+    if (cls.isDueToday) counts.due_today += 1;
+    if (cls.isReturned) counts.returned += 1;
+
+    if (cls.isUncollected) {
+      const owner = item.owner || '未指定';
+      const entry = ownerMap.get(owner) || { owner, total: 0, overdue: 0, dueToday: 0, near: 0, missingDate: 0 };
+      entry.total += 1;
+      if (cls.category === 'overdue') entry.overdue += 1;
+      if (cls.isDueToday) entry.dueToday += 1;
+      if (cls.category === 'near_due' && !cls.isDueToday) entry.near += 1;
+      if (cls.category === 'missing_date') entry.missingDate += 1;
+      ownerMap.set(owner, entry);
+    }
+
+    if (cls.isPendingReview) {
+      const bk = `${item.entityCode}||${item.batchNo}`;
+      const b = reviewBatches.get(bk) || { entityCode: item.entityCode, batchNo: item.batchNo, count: 0, lateCount: 0 };
+      b.count += 1;
+      if (cls.isLate) b.lateCount += 1;
+      reviewBatches.set(bk, b);
+    }
+
+    if (cls.category === 'missing_date') {
+      missingDateItems.push({ entityCode: item.entityCode, batchNo: item.batchNo, material: item.material, owner: item.owner });
+    }
+  });
+
+  const ownerSummary = [...ownerMap.values()].sort((a, b) => b.overdue - a.overdue || b.total - a.total || a.owner.localeCompare(b.owner, 'zh-CN'));
+  const pendingBatches = [...reviewBatches.values()].sort((a, b) => a.entityCode.localeCompare(b.entityCode) || a.batchNo.localeCompare(b.batchNo));
+
+  return { counts, ownerSummary, pendingBatches, missingDateItems };
+}
+
+function mergeWithDuplicateCheck(existingItems, incomingItems, mode = 'skip') {
+  const indexByKey = new Map();
+  const next = existingItems.map((item, idx) => {
+    indexByKey.set(makeItemKey(item), idx);
+    return { ...item };
+  });
+
+  let added = 0;
+  let skipped = 0;
+  let overwritten = 0;
+  const duplicates = [];
+  const seenInBatch = new Set();
+
+  for (const { blank = [], ...item } of incomingItems) {
+    const key = makeItemKey(item);
+    const existsInLedger = indexByKey.has(key);
+    const existsInBatch = seenInBatch.has(key);
+    seenInBatch.add(key);
+
+    if (existsInLedger || existsInBatch) {
+      duplicates.push({ key, entityCode: item.entityCode, batchNo: item.batchNo, material: item.material, source: existsInBatch ? '同批重复' : '台账已存在' });
+      if (mode === 'overwrite' && existsInLedger) {
+        const old = next[indexByKey.get(key)];
+        const updated = { ...item };
+        blank.forEach((field) => { updated[field] = old[field]; });
+        if (updated.submitStatus === '未提交' && updated.reviewStatus === '已通过') updated.reviewStatus = '待复核';
+        next[indexByKey.get(key)] = updated;
+        overwritten += 1;
+      } else {
+        skipped += 1;
+      }
+    } else {
+      indexByKey.set(key, next.length);
+      next.push({ ...item });
+      added += 1;
+    }
+  }
+
+  return { items: next, added, skipped, overwritten, duplicates };
+}
+
+
+/* === src/core_io.js === */
+// 导入解析、重复预检、企业严格隔离校验、催补清单与 CSV/JSON 导出模块
+
+const HEADER_ALIASES = {
+  entityCode: ['企业代号', '企业编码', '客户代号', '客户编码', 'entitycode', 'entity_code', 'entity'],
+  entityName: ['企业名称', '客户名称', 'entityname', 'entity_name'],
+  batchNo: ['批次号', '出口批次', '批次', 'batchno', 'batch_no', 'batch'],
+  material: ['材料', '单证名称', '资料名称', '单证', '资料', 'material'],
+  owner: ['责任人', '经办人', '负责人', 'owner'],
+  dueDate: ['约定截止日', '约定日期', '截止日', '截止日期', 'duedate', 'due_date'],
+  submitStatus: ['提交状态', '资料状态', 'submitstatus', 'submit_status'],
+  reviewStatus: ['复核状态', '审核状态', 'reviewstatus', 'review_status'],
+  actualSubmitDate: ['实际提交日', '补交日期', '提交日期', 'actualsubmitdate', 'actual_submit_date'],
+  note: ['备注/退回说明', '备注', '退回说明', '退回原因', '说明', 'note'],
+};
+
+// 导入时没填的可选列，覆盖更新时保留台账原值。
+const OPTIONAL_KEYS = ['entityName', 'dueDate', 'submitStatus', 'reviewStatus', 'actualSubmitDate', 'note'];
+const blankFields = (raw) => OPTIONAL_KEYS.filter((field) => !normalizeText(raw[field]));
+
+const POSITIONAL_KEYS = [
+  'entityCode', 'batchNo', 'material', 'owner', 'dueDate',
+  'submitStatus', 'reviewStatus', 'actualSubmitDate', 'note', 'entityName',
+];
+
+function parseDelimitedRows(text, delimiter = ',') {
+  const clean = String(text ?? '').replace(/^\uFEFF/, '');
+  if (!clean.trim()) return [];
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i += 1) {
+    const ch = clean[i];
+    const next = clean[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        cell += '"';
+        i += 1;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cell += ch;
+      }
+      continue;
+    }
+    if (ch === '"' && cell.length === 0) {
+      inQuotes = true;
+    } else if (ch === delimiter) {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r' && next === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+      i += 1;
+    } else if (ch === '\n' || ch === '\r') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (inQuotes) throw new Error('引号未闭合，请检查 CSV 引号格式');
+  row.push(cell);
+  if (row.some((c) => c.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+function detectHeaderMap(firstRow) {
+  const normalized = firstRow.map((h) => normalizeText(h).toLowerCase().replace(/\s+/g, ''));
+  const map = {};
+  let hits = 0;
+  for (const [field, aliases] of Object.entries(HEADER_ALIASES)) {
+    const idx = normalized.findIndex((h) => aliases.some((a) => h === a.toLowerCase().replace(/\s+/g, '')));
+    if (idx >= 0) {
+      map[field] = idx;
+      hits += 1;
+    }
+  }
+  return hits >= 3 ? map : null;
+}
+
+function parseImportText(rawText, format = 'auto', fallbackEntityNames = {}) {
+  const text = String(rawText ?? '').replace(/^\uFEFF/, '');
+  if (!text.trim()) {
+    return { ok: false, error: '内容或文件为空，未导入任何数据', items: [], rowErrors: [], detectedFormat: format };
+  }
+
+  let effective = format;
+  if (effective === 'auto') {
+    const t = text.trim();
+    if (t.startsWith('{') || t.startsWith('[')) effective = 'json';
+    else if (t.includes('\t')) effective = 'tsv';
+    else effective = 'csv';
+  }
+
+  if (effective === 'json') {
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return { ok: false, error: 'JSON 格式解析失败，请核对文件内容是否完整', items: [], rowErrors: [], detectedFormat: 'json' };
+    }
+    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : null);
+    if (!list) {
+      return { ok: false, error: 'JSON 结构不支持：请提供条目数组或包含 items 字段的备份文件', items: [], rowErrors: [], detectedFormat: 'json' };
+    }
+    if (list.length === 0) {
+      return { ok: false, error: 'JSON 文件中没有可导入的数据行', items: [], rowErrors: [], detectedFormat: 'json' };
+    }
+    const items = [];
+    const rowErrors = [];
+    const mergedNames = { ...fallbackEntityNames, ...(parsed?.entityNames && typeof parsed.entityNames === 'object' ? parsed.entityNames : {}) };
+    list.forEach((raw, i) => {
+      if (!raw || typeof raw !== 'object') {
+        rowErrors.push(`第 ${i + 1} 条：不是有效对象`);
+        return;
+      }
+      const res = validateItem(raw, `第 ${i + 1} 条`);
+      if (!res.valid) rowErrors.push(...res.errors);
+      else items.push({ ...normalizeItem(res.item, mergedNames), blank: blankFields(raw) });
+    });
+    return { ok: rowErrors.length === 0 && items.length > 0, items, rowErrors, entityNames: mergedNames, detectedFormat: 'json', meta: Array.isArray(parsed) ? null : parsed };
+  }
+
+  const delimiter = effective === 'tsv' ? '\t' : ',';
+  let rows;
+  try {
+    rows = parseDelimitedRows(text, delimiter);
+  } catch (err) {
+    return { ok: false, error: err.message, items: [], rowErrors: [], detectedFormat: effective };
+  }
+  const nonCommentRows = rows.filter((r) => !(r[0]?.trim().startsWith('#') && r.slice(1).every((c) => !c.trim())) && r.some((c) => c.trim() !== ''));
+  if (nonCommentRows.length === 0) {
+    return { ok: false, error: '未识别到有效数据行', items: [], rowErrors: [], detectedFormat: effective };
+  }
+
+  const headerMap = detectHeaderMap(nonCommentRows[0]);
+  const startIdx = headerMap ? 1 : 0;
+  const dataRows = nonCommentRows.slice(startIdx);
+  if (dataRows.length === 0) {
+    return { ok: false, error: '仅检测到表头，没有数据行', items: [], rowErrors: [], detectedFormat: effective };
+  }
+
+  const items = [];
+  const rowErrors = [];
+  dataRows.forEach((cols, i) => {
+    const lineNo = startIdx + i + 1;
+    if (!headerMap && cols.length < 7) {
+      rowErrors.push(`第 ${lineNo} 行：无表头模式下至少需要 7 列（当前 ${cols.length} 列）`);
+      return;
+    }
+    const raw = {};
+    if (headerMap) {
+      for (const [field, idx] of Object.entries(headerMap)) raw[field] = unguard(cols[idx] ?? '');
+    } else {
+      POSITIONAL_KEYS.forEach((field, idx) => { raw[field] = unguard(cols[idx] ?? ''); });
+    }
+    const res = validateItem(raw, `第 ${lineNo} 行`);
+    if (!res.valid) rowErrors.push(...res.errors);
+    else items.push({ ...normalizeItem(res.item, fallbackEntityNames), blank: blankFields(raw) });
+  });
+
+  return { ok: rowErrors.length === 0 && items.length > 0, items, rowErrors, entityNames: fallbackEntityNames, detectedFormat: effective };
+}
+
+function previewDuplicates(existingItems, incomingItems) {
+  const existingKeys = new Set(existingItems.map(makeItemKey));
+  const seen = new Set();
+  const duplicates = [];
+  for (const item of incomingItems) {
+    const key = makeItemKey(item);
+    if (existingKeys.has(key) || seen.has(key)) {
+      duplicates.push({ key, entityCode: item.entityCode, batchNo: item.batchNo, material: item.material, reason: seen.has(key) ? '导入内重复' : '台账已存在' });
+    }
+    seen.add(key);
+  }
+  return duplicates;
+}
+
+// Excel 会执行公式，也会改写前导 0、长数字、1-2 这样的编号，前面加单引号才按原文显示。
+function needsGuard(text) {
+  const value = String(text).trimStart().normalize('NFKC');
+  return /^[=+@-]/.test(value) || /^(0\d|\d{12,}$|\d+(\.\d+)?e[+-]?\d+$)/i.test(value)
+    || (/^\d{1,4}[-/.]\d{1,2}([-/.]\d{1,4})?$/.test(value) && !/^\d+\.\d+$|^\d{4}-\d{2}-\d{2}$/.test(value));
+}
+const unguard = (val) => (typeof val === 'string' && val[0] === "'" && needsGuard(val.slice(1)) ? val.slice(1) : val);
+
+function csvCell(val) {
+  let s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+  if (needsGuard(s)) s = `'${s}`;
+  return `"${s.replaceAll('"', '""')}"`;
+}
+
+// 行过滤保证只含目标企业。备注等自由文字里可能提到别家，只能提醒人工核对。
+const foldText = (val) => normalizeText(val).normalize('NFKC').toLowerCase();
+const isWordChar = (ch) => Boolean(ch) && /[a-z0-9]/.test(ch);
+
+// 「商户1」不应命中「商户10」，代号「A」不应命中 PACKING。
+function mentions(text, marker) {
+  for (let at = text.indexOf(marker); at >= 0; at = text.indexOf(marker, at + 1)) {
+    const end = at + marker.length;
+    if (!(isWordChar(marker[0]) && isWordChar(text[at - 1])) && !(isWordChar(marker.at(-1)) && isWordChar(text[end]))) return true;
+  }
+  return false;
+}
+
+function assertEntityIsolation(subsetItems, targetEntity) {
+  const target = normalizeCode(targetEntity);
+  const foreign = subsetItems.find((item) => normalizeCode(item.entityCode) !== target);
+  if (foreign) throw new Error(`企业隔离拦截：待导出内容包含非目标企业记录（${foreign.entityCode}）`);
+  return true;
+}
+
+function findOtherEntityMentions(allItems, entityNames, targetEntity) {
+  const target = normalizeCode(targetEntity);
+  const own = allItems.filter((item) => normalizeCode(item.entityCode) === target);
+  const ownNames = [target, entityNames?.[target], ...own.map((item) => item.entityName)].filter(Boolean).map(foldText).sort((x, y) => y.length - x.length);
+  const ownOwners = new Set(own.map((item) => foldText(item.owner)));
+  const markers = new Map();
+  for (const item of allItems) {
+    const code = normalizeCode(item.entityCode);
+    if (code === target) continue;
+    for (const text of [code, item.entityName, entityNames?.[code], ownOwners.has(foldText(item.owner)) || normalizeText(item.owner).length < 2 ? '' : item.owner]) {
+      const marker = foldText(text);
+      if (marker && !ownNames.includes(marker)) markers.set(marker, normalizeText(text));
+    }
+  }
+  const hits = [];
+  for (const item of own) {
+    for (const [field, label] of [['batchNo', '批次号'], ['material', '材料'], ['owner', '责任人'], ['note', '备注']]) {
+      let text = foldText(item[field]);
+      ownNames.forEach((name) => { if (name.length > 1) text = text.replaceAll(name, ' '); });
+      for (const [marker, shown] of markers) {
+        // 单字母代号会撞上「提单（B/L）」这类材料名，只查备注。
+        if (marker.length < 2 && field !== 'note') continue;
+        if (mentions(text, marker)) hits.push(`${item.batchNo} 的${label}里有「${shown}」`);
+      }
+    }
+  }
+  return [...new Set(hits)];
+}
+
+function filterEntityItems(allItems, targetEntity, baseDate, nearDays = 3, onlyIncomplete = true) {
+  const target = normalizeCode(targetEntity);
+  return allItems
+    .filter((it) => normalizeCode(it.entityCode) === target)
+    .filter((it) => !onlyIncomplete || !classifyItem(it, baseDate, nearDays).isDone);
+}
+
+function buildFollowUpText({ allItems, entityNames, targetEntity, baseDate, nearDays = 3, includePendingReview = true, sample = false }) {
+  const target = normalizeCode(targetEntity);
+  const display = entityNames?.[target] ? `${target}（${entityNames[target]}）` : target;
+  const rows = filterEntityItems(allItems, target, baseDate, nearDays, true);
+  const uncollected = [];
+  const pendingReview = [];
+  rows.forEach((it) => {
+    const cls = classifyItem(it, baseDate, nearDays);
+    if (cls.isPendingReview) pendingReview.push({ it, cls });
+    else uncollected.push({ it, cls });
+  });
+
+  const lines = [
+    `【出口批次资料催补清单】${display}`,
+    `基准日：${baseDate}（临近阈值：${nearDays} 天内）`,
+    `说明：${disclaimerFor(sample)}`,
+    '',
+  ];
+  if (uncollected.length === 0 && (!includePendingReview || pendingReview.length === 0)) {
+    lines.push('当前该企业无未完成待催补条目。');
+  } else {
+    if (uncollected.length > 0) {
+      lines.push(`一、待补交/退回重交（共 ${uncollected.length} 件）`);
+      uncollected.forEach(({ it, cls }, idx) => {
+        const due = it.dueDate ? `约定日 ${it.dueDate}` : '缺约定日期（单列不计逾期）';
+        const reason = it.note ? `｜备注：${it.note}` : '';
+        lines.push(`${idx + 1}. [${cls.detailText}] 批次 ${it.batchNo}｜${it.material}｜责任人：${it.owner}｜${due}${reason}`);
+      });
+      lines.push('');
+    }
+    if (includePendingReview && pendingReview.length > 0) {
+      lines.push(`二、已提交待复核（未算完成，共 ${pendingReview.length} 件）`);
+      pendingReview.forEach(({ it, cls }, idx) => {
+        const actual = it.actualSubmitDate ? `｜实际提交：${it.actualSubmitDate}` : '';
+        lines.push(`${idx + 1}. [${cls.detailText}] 批次 ${it.batchNo}｜${it.material}｜责任人：${it.owner}${actual}`);
+      });
+    }
+  }
+  const text = lines.join('\n');
+  assertEntityIsolation(rows, target);
+  return text;
+}
+
+function buildEntityCSV({ allItems, entityNames, targetEntity, baseDate, nearDays = 3, onlyIncomplete = true, sample = false }) {
+  const target = normalizeCode(targetEntity);
+  const rows = filterEntityItems(allItems, target, baseDate, nearDays, onlyIncomplete);
+  const header = ['企业代号', '批次号', '材料', '责任人', '约定截止日', '提交状态', '复核状态', '状态分类', '判定明细', '实际提交日', '备注/退回说明'];
+  const lines = [`# ${disclaimerFor(sample)}`, header.map(csvCell).join(',')];
+  rows.forEach((it) => {
+    const cls = classifyItem(it, baseDate, nearDays);
+    const catLabel = { overdue: '逾期', near_due: '临近', pending_review: '待复核', done: '已完成', missing_date: '缺日期', upcoming: '未到期' }[cls.category];
+    lines.push([it.entityCode, it.batchNo, it.material, it.owner, it.dueDate, it.submitStatus, it.reviewStatus, catLabel, cls.detailText, it.actualSubmitDate, it.note].map(csvCell).join(','));
+  });
+  const csv = lines.join('\r\n');
+  assertEntityIsolation(rows, target);
+  return csv;
+}
+
+function buildEntityJSON({ allItems, entityNames, targetEntity, baseDate, nearDays = 3, onlyIncomplete = false, sample = false }) {
+  const target = normalizeCode(targetEntity);
+  const rows = filterEntityItems(allItems, target, baseDate, nearDays, onlyIncomplete);
+  const safeNames = entityNames?.[target] ? { [target]: entityNames[target] } : {};
+  const payload = { version: SCHEMA_VERSION, scope: 'single_entity', entityCode: target, exportedAtBaseDate: baseDate, nearDays, sample: Boolean(sample), disclaimer: disclaimerFor(sample), entityNames: safeNames, items: rows };
+  const text = JSON.stringify(payload, null, 2);
+  assertEntityIsolation(rows, target);
+  return text;
+}
+
+function buildFullBackupJSON({ allItems, entityNames, baseDate, nearDays = 3, sample = false }) {
+  const payload = { version: SCHEMA_VERSION, scope: 'full_backup', exportedAtBaseDate: baseDate, nearDays, sample: Boolean(sample), disclaimer: disclaimerFor(sample), entityNames: { ...entityNames }, items: allItems };
+  return JSON.stringify(payload, null, 2);
+}
+
+function sanitizeBaseDate(val, fallback) {
+  return isValidYMD(val) ? val.trim() : fallback;
+}
+
+
+/* === src/seed.js === */
+// 纯合成演示数据：两家虚构企业，覆盖同批次号、跨年、逾期、今日到期、临近、迟交已补、复核退回、缺日期、已完成
+// 样例按这一天编写，载入时整体平移到当天，各种状态都能看到。
+const SEED_DATE = '2026-12-23';
+const DEFAULT_NEAR_DAYS = 3;
+
+const DEFAULT_ENTITY_NAMES = {
+  'ENT-ALPHA': '华东星海贸易',
+  'ENT-BETA': '华南云帆贸易',
+};
+
+const SEED_ITEMS = [
+  // ENT-ALPHA（华东星海贸易）— 9 条
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1201',
+    material: '报关单（出口收汇核对联）',
+    owner: '林晨',
+    dueDate: '2026-12-20',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '星海示例：约定日期已过 3 天未收齐',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1201',
+    material: '海运提单（B/L）',
+    owner: '陈思',
+    dueDate: '2026-12-23',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '约定截止当天，归入临近（今日到期），不计逾期',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1201',
+    material: '装箱单（Packing List）',
+    owner: '林晨',
+    dueDate: '2026-12-18',
+    submitStatus: '迟交已补',
+    reviewStatus: '待复核',
+    actualSubmitDate: '2026-12-22',
+    note: '迟交 4 天补交，等待第二人复核，未算完成',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1202',
+    material: '商业发票（Commercial Invoice）',
+    owner: '周航',
+    dueDate: '2026-12-21',
+    submitStatus: '已提交',
+    reviewStatus: '复核退回',
+    actualSubmitDate: '2026-12-21',
+    note: '退回原因：发票抬头与合同简写不一致，需更正重交',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1202',
+    material: '采购合同及订单回签',
+    owner: '周航',
+    dueDate: '2026-12-25',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '距约定截止日 2 天，临近提醒',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1203',
+    material: '物流签收证明（POD）',
+    owner: '陈思',
+    dueDate: '',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '船期顺延，暂未填写约定截止日（缺日期单列）',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2026-1204',
+    material: '报关单（归档留存件）',
+    owner: '林晨',
+    dueDate: '2026-12-15',
+    submitStatus: '已提交',
+    reviewStatus: '已通过',
+    actualSubmitDate: '2026-12-14',
+    note: '提前一天提交并复核通过',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2027-0102',
+    material: '跨境仓发运清单',
+    owner: '陈思',
+    dueDate: '2026-12-30',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '跨年发运批次（星海），年底前约定初稿',
+  },
+  {
+    entityCode: 'ENT-ALPHA',
+    entityName: '华东星海贸易',
+    batchNo: 'EXP-2027-0102',
+    material: '海运订舱确认书（S/O）',
+    owner: '周航',
+    dueDate: '2027-01-05',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '跨年到港后补交，星海专属记录-ALPHA-2027',
+  },
+
+  // ENT-BETA（华南云帆贸易）— 7 条（故意复用同批次号 EXP-2026-1201）
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1201',
+    material: '报关单（出口收汇核对联）',
+    owner: '赵敏',
+    dueDate: '2026-12-19',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '云帆专属测试标记-BETA-ONLY-01',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1201',
+    material: '海运提单（B/L）',
+    owner: '吴桐',
+    dueDate: '2026-12-24',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '距约定截止日 1 天（云帆）',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1205',
+    material: '商业发票（Commercial Invoice）',
+    owner: '许川',
+    dueDate: '2026-12-17',
+    submitStatus: '迟交已补',
+    reviewStatus: '已通过',
+    actualSubmitDate: '2026-12-20',
+    note: '迟交补齐且已完成复核（云帆归档）',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1205',
+    material: '装箱单（Packing List）',
+    owner: '赵敏',
+    dueDate: '2026-12-22',
+    submitStatus: '已提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '2026-12-22',
+    note: '已准时提交，待复核（云帆）',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1206',
+    material: '委外报关协议',
+    owner: '许川',
+    dueDate: '',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '待确认约定截止日-BETA-NODATE',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2026-1206',
+    material: '场站进仓单',
+    owner: '吴桐',
+    dueDate: '2026-12-26',
+    submitStatus: '已提交',
+    reviewStatus: '复核退回',
+    actualSubmitDate: '2026-12-23',
+    note: '退回原因：缺少箱封号，需补充清晰件-BETA-RTN',
+  },
+  {
+    entityCode: 'ENT-BETA',
+    entityName: '华南云帆贸易',
+    batchNo: 'EXP-2027-0105',
+    material: '跨年出口合同确认函',
+    owner: '赵敏',
+    dueDate: '2027-01-04',
+    submitStatus: '未提交',
+    reviewStatus: '待复核',
+    actualSubmitDate: '',
+    note: '跨年单据-BETA-2027-ONLY',
+  },
+];
+
+
+/* === src/app_dialogs.js === */
+// 弹窗交互模块：导入预检与去重、新增/编辑条目、复核退回原因、企业隔离催补清单与导出、清空二次确认
+
+
+
+function showBox(container, cls, text) {
+  const div = document.createElement('div');
+  div.className = `alert-box ${cls}`;
+  div.textContent = text;
+  container.replaceChildren(div);
+}
+
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([mime.includes('csv') || mime.includes('text/plain') ? '\uFEFF' + content : content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function createDialogControllers(ctx) {
+  const $ = (id) => document.getElementById(id);
+  let lastParsed = null;
+  let editKey = '';
+  let editSource = '';
+  let autoName = '';
+  let returnKey = '';
+
+  function runImportPreview() {
+    const raw = $('import-text').value;
+    const fb = $('import-feedback');
+    const applyBtn = $('btn-import-apply');
+    applyBtn.disabled = true;
+    lastParsed = null;
+
+    if (!raw.trim()) {
+      showBox(fb, 'alert-err', '导入内容或文件为空，未导入任何数据。');
+      return;
+    }
+    const res = parseImportText(raw, 'auto', ctx.state.entityNames);
+    if (!res.ok) {
+      const detail = res.rowErrors.length
+        ? `${res.error ? res.error + '\n' : ''}发现 ${res.rowErrors.length} 处格式问题（已阻止导入）：\n${res.rowErrors.slice(0, 12).join('\n')}${res.rowErrors.length > 12 ? `\n… 其余 ${res.rowErrors.length - 12} 条请修正后重试` : ''}`
+        : (res.error || '未能解析导入内容');
+      showBox(fb, 'alert-err', detail);
+      return;
+    }
+
+    ctx.pull();
+    const dups = previewDuplicates(ctx.state.sample ? [] : ctx.state.items, res.items);
+    const mode = $('import-dup-mode').value;
+    lastParsed = res;
+    applyBtn.disabled = false;
+
+    const fmtLabel = res.detectedFormat.toUpperCase();
+    if (dups.length > 0) {
+      const sample = dups.slice(0, 5).map((d) => `${d.entityCode} / ${d.batchNo} / ${d.material}（${d.reason}）`).join('\n');
+      const actionDesc = mode === 'overwrite' ? '将覆盖更新台账中的重复记录，没填的列保留原值' : '将自动跳过重复记录，避免台账翻倍';
+      showBox(fb, 'alert-warn', `识别格式：${fmtLabel}，共 ${res.items.length} 条有效行。\n检测到 ${dups.length} 条重复（键：企业代号+批次号+材料），${actionDesc}：\n${sample}${dups.length > 5 ? '\n…' : ''}`);
+    } else {
+      showBox(fb, 'alert-ok', `预检通过（${fmtLabel}）：共 ${res.items.length} 条有效新记录，0 重复，0 错误。点击「确认导入」写入台账。`);
+    }
+  }
+
+  function openImportDialog() {
+    $('import-file').value = '';
+    $('import-text').value = '';
+    $('import-feedback').replaceChildren();
+    $('btn-import-apply').disabled = true;
+    lastParsed = null;
+    $('dlg-import').showModal();
+  }
+
+  function applyImport() {
+    if (!lastParsed) {
+      runImportPreview();
+      if (!lastParsed) return;
+    }
+    const mode = $('import-dup-mode').value;
+    ctx.pull();
+    const dropped = ctx.dropSample();
+    const wasEmpty = ctx.state.items.length === 0;
+    const merged = mergeWithDuplicateCheck(ctx.state.items, lastParsed.items, mode);
+    ctx.state.items = merged.items;
+    if (lastParsed.entityNames) {
+      ctx.state.entityNames = { ...ctx.state.entityNames, ...lastParsed.entityNames };
+    }
+    ctx.state.items.forEach((it) => {
+      if (it.entityName) ctx.state.entityNames[it.entityCode] = it.entityName;
+    });
+    if (wasEmpty && lastParsed.meta?.scope === 'full_backup') {
+      const near = Number(lastParsed.meta.nearDays);
+      if (Number.isInteger(near) && near >= 0 && near <= 60) ctx.state.nearDays = near;
+      ctx.state.sample = lastParsed.meta.sample === true;
+    }
+    const saved = ctx.persistAndRender();
+    $('dlg-import').close();
+    if (saved) ctx.toast(`${dropped ? '已清除虚构样例。' : ''}导入完成：新增 ${merged.added} 条，跳过重复 ${merged.skipped} 条，覆盖更新 ${merged.overwritten} 条`);
+  }
+
+  function openItemDialog(index = -1) {
+    const isEdit = index >= 0;
+    editKey = isEdit ? makeItemKey(ctx.state.items[index]) : '';
+    editSource = isEdit ? JSON.stringify(ctx.state.items[index]) : '';
+    const item = isEdit ? ctx.state.items[index] : {
+      entityCode: ctx.state.sample ? '' : ctx.filters.entity,
+      entityName: '',
+      batchNo: '',
+      material: '',
+      owner: '',
+      dueDate: '',
+      submitStatus: '未提交',
+      reviewStatus: '待复核',
+      actualSubmitDate: '',
+      note: '',
+    };
+    $('dlg-item-title').textContent = isEdit ? '编辑单证条目' : '新增单证条目';
+    $('f-entityCode').value = item.entityCode;
+    $('f-entityName').value = autoName = item.entityName || ctx.state.entityNames[item.entityCode] || '';
+    $('btn-item-delete').hidden = !isEdit;
+    $('f-batchNo').value = item.batchNo;
+    $('f-owner').value = item.owner;
+    $('f-material').value = item.material;
+    $('f-dueDate').value = item.dueDate || '';
+    $('f-actualSubmitDate').value = item.actualSubmitDate || '';
+    $('f-submitStatus').value = item.submitStatus;
+    $('f-reviewStatus').value = item.reviewStatus;
+    $('f-note').value = item.note || '';
+    $('item-form-error').replaceChildren();
+    $('dlg-item').showModal();
+  }
+
+  function saveItemFromForm(ev) {
+    ev.preventDefault();
+    const raw = {
+      entityCode: $('f-entityCode').value,
+      entityName: $('f-entityName').value,
+      batchNo: $('f-batchNo').value,
+      owner: $('f-owner').value,
+      material: $('f-material').value,
+      dueDate: $('f-dueDate').value,
+      actualSubmitDate: $('f-actualSubmitDate').value,
+      submitStatus: $('f-submitStatus').value,
+      reviewStatus: $('f-reviewStatus').value,
+      note: $('f-note').value,
+    };
+    const res = validateItem(raw);
+    if (!res.valid) {
+      showBox($('item-form-error'), 'alert-err', res.errors.join('\n'));
+      return;
+    }
+    ctx.pull();
+    const editIndex = editKey ? ctx.state.items.findIndex((it) => makeItemKey(it) === editKey) : -1;
+    if (editKey && (editIndex < 0 || JSON.stringify(ctx.state.items[editIndex]) !== editSource)) {
+      showBox($('item-form-error'), 'alert-err', '这条记录刚在另一个标签页被改过或删除。请记下本次填写，关闭后重新编辑。');
+      return;
+    }
+    const dropped = !editKey && ctx.dropSample();
+    const clean = normalizeItem(res.item, ctx.state.entityNames);
+    const key = makeItemKey(clean);
+    const dupIdx = ctx.state.items.findIndex((it, idx) => idx !== editIndex && makeItemKey(it) === key);
+    if (dupIdx >= 0) {
+      showBox($('item-form-error'), 'alert-err', `已存在相同业务键条目（${clean.entityCode} / ${clean.batchNo} / ${clean.material}），请直接编辑原行或更换材料名称。`);
+      return;
+    }
+    if (clean.entityName) ctx.state.entityNames[clean.entityCode] = clean.entityName;
+    if (editIndex >= 0) ctx.state.items[editIndex] = clean;
+    else ctx.state.items.push(clean);
+    const saved = ctx.persistAndRender();
+    $('dlg-item').close();
+    if (saved) ctx.toast(editIndex >= 0 ? '已更新条目' : dropped ? '已清除虚构样例，并新增第一条记录' : '已新增条目');
+  }
+
+  function deleteItem() {
+    ctx.pull();
+    const at = ctx.state.items.findIndex((it) => makeItemKey(it) === editKey);
+    const it = ctx.state.items[at];
+    if (it && !confirm(`确认删除「${it.entityCode} / ${it.batchNo} / ${it.material}」？删除后无法撤销。`)) return;
+    if (it) ctx.state.items.splice(at, 1);
+    const saved = ctx.persistAndRender();
+    $('dlg-item').close();
+    if (saved) ctx.toast('已删除条目');
+  }
+
+  function openReturnDialog(index) {
+    const it = ctx.state.items[index];
+    returnKey = makeItemKey(it);
+    $('return-target-label').textContent = `${it.entityCode} · ${it.batchNo} · ${it.material}（责任人：${it.owner}）`;
+    $('return-reason').value = '';
+    $('return-error').replaceChildren();
+    $('dlg-return').showModal();
+    $('return-reason').focus();
+  }
+
+  function confirmReturn() {
+    const reason = $('return-reason').value.trim();
+    if (!reason) {
+      showBox($('return-error'), 'alert-err', '请填写退回原因后再确认。');
+      return;
+    }
+    ctx.pull();
+    const it = ctx.state.items.find((row) => makeItemKey(row) === returnKey);
+    if (!it || !SUBMITTED_SET.has(it.submitStatus) || it.reviewStatus !== '待复核') {
+      showBox($('return-error'), 'alert-err', '这条记录刚在另一个标签页被改过，已不是待复核。请关闭后查看最新状态。');
+      return;
+    }
+    it.reviewStatus = '复核退回';
+    it.note = it.note ? `${it.note}；退回原因：${reason}` : `退回原因：${reason}`;
+    const saved = ctx.persistAndRender();
+    $('dlg-return').close();
+    if (saved) ctx.toast(`已退回：${it.batchNo} ${it.material}`);
+  }
+
+  function refreshExportPreview() {
+    const target = $('export-entity').value;
+    const fb = $('export-feedback');
+    const preview = $('export-preview');
+    const btns = ['btn-copy-checklist', 'btn-dl-txt', 'btn-dl-csv', 'btn-dl-json'];
+    if (!target) {
+      preview.value = '';
+      showBox(fb, 'alert-warn', '当前没有可导出的企业数据。');
+      btns.forEach((id) => { $(id).disabled = true; });
+      return;
+    }
+    try {
+      const text = buildFollowUpText({
+        allItems: ctx.state.items,
+        entityNames: ctx.state.entityNames,
+        targetEntity: target,
+        sample: ctx.state.sample,
+        baseDate: ctx.state.baseDate,
+        nearDays: ctx.state.nearDays,
+        includePendingReview: $('export-include-review').checked,
+      });
+      preview.value = text;
+      const found = findOtherEntityMentions(ctx.state.items, ctx.state.entityNames, target);
+      if (found.length) showBox(fb, 'alert-warn', `只含 ${target} 的记录，但有 ${found.length} 处文字可能提到其他企业，请核对后再发送：\n${found.slice(0, 6).join('\n')}${found.length > 6 ? '\n…' : ''}`);
+      else showBox(fb, 'alert-ok', `只含 ${target} 的记录。备注等文字未发现台账内其他企业的代号、名称或责任人，发送前仍请看一遍。`);
+      btns.forEach((id) => { $(id).disabled = false; });
+    } catch (err) {
+      preview.value = '';
+      showBox(fb, 'alert-err', err.message);
+      btns.forEach((id) => { $(id).disabled = true; });
+    }
+  }
+
+  function openExportDialog() {
+    const codes = ctx.getEntityCodes();
+    const sel = $('export-entity');
+    sel.replaceChildren(...codes.map((c) => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = ctx.state.entityNames[c] ? `${c}（${ctx.state.entityNames[c]}）` : c;
+      return opt;
+    }));
+    if (ctx.filters.entity && codes.includes(ctx.filters.entity)) sel.value = ctx.filters.entity;
+    refreshExportPreview();
+    $('dlg-export').showModal();
+  }
+
+  async function copyChecklist() {
+    const text = $('export-preview').value;
+    if (!text) return;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+      else throw new Error('fallback');
+      ctx.toast('已复制当前企业催补清单到剪贴板');
+    } catch {
+      $('export-preview').select();
+      const ok = document.execCommand('copy');
+      ctx.toast(ok ? '已复制当前企业催补清单' : '请手动全选文本框内容复制', !ok);
+    }
+  }
+
+  function bindAll() {
+    $('btn-import').onclick = openImportDialog;
+    $('btn-import-cancel').onclick = () => $('dlg-import').close();
+    $('btn-import-preview').onclick = runImportPreview;
+    $('import-dup-mode').onchange = () => { if ($('import-text').value.trim()) runImportPreview(); };
+    $('btn-import-apply').onclick = applyImport;
+    // 预检后又改了文字，必须重新预检，不能导入旧内容。
+    $('import-text').oninput = () => {
+      lastParsed = null;
+      $('btn-import-apply').disabled = true;
+      $('import-feedback').replaceChildren();
+    };
+    $('import-file').onchange = async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (file.size === 0) {
+        $('import-text').value = '';
+        lastParsed = null;
+        $('btn-import-apply').disabled = true;
+        showBox($('import-feedback'), 'alert-err', `文件「${file.name}」为空（0 字节），未导入任何数据。`);
+        return;
+      }
+      const text = await file.text();
+      $('import-text').value = text;
+      runImportPreview();
+    };
+
+    $('btn-add-item').onclick = () => openItemDialog(-1);
+    $('btn-item-cancel').onclick = () => $('dlg-item').close();
+    $('btn-item-delete').onclick = deleteItem;
+    $('form-item').onsubmit = saveItemFromForm;
+    // 换了企业代号，自动带出的名称也要跟着换，手填的不动。
+    $('f-entityCode').onchange = () => {
+      if ($('f-entityName').value !== autoName) return;
+      $('f-entityName').value = autoName = ctx.state.entityNames[normalizeCode($('f-entityCode').value)] || '';
+    };
+
+    $('btn-return-cancel').onclick = () => $('dlg-return').close();
+    $('btn-return-confirm').onclick = confirmReturn;
+
+    $('btn-checklist').onclick = openExportDialog;
+    $('export-entity').onchange = refreshExportPreview;
+    $('export-include-review').onchange = refreshExportPreview;
+    $('btn-export-close').onclick = () => $('dlg-export').close();
+    $('btn-copy-checklist').onclick = copyChecklist;
+
+    $('btn-dl-txt').onclick = () => {
+      const t = $('export-entity').value;
+      triggerDownload(`${t}_催补清单.txt`, $('export-preview').value, 'text/plain;charset=utf-8');
+      ctx.toast(`已导出 ${t}_催补清单.txt`);
+    };
+    $('btn-dl-csv').onclick = () => {
+      const t = $('export-entity').value;
+      try {
+        const onlyInc = $('export-only-incomplete').checked;
+        const csv = buildEntityCSV({ allItems: ctx.state.items, entityNames: ctx.state.entityNames, targetEntity: t, sample: ctx.state.sample, baseDate: ctx.state.baseDate, nearDays: ctx.state.nearDays, onlyIncomplete: onlyInc });
+        triggerDownload(`${t}_${onlyInc ? '未完成导出' : '全部导出'}.csv`, csv, 'text/csv;charset=utf-8');
+        ctx.toast(`已导出 ${t} 隔离 CSV`);
+      } catch (err) {
+        showBox($('export-feedback'), 'alert-err', err.message);
+      }
+    };
+    $('btn-dl-json').onclick = () => {
+      const t = $('export-entity').value;
+      try {
+        const json = buildEntityJSON({ allItems: ctx.state.items, entityNames: ctx.state.entityNames, targetEntity: t, sample: ctx.state.sample, baseDate: ctx.state.baseDate, nearDays: ctx.state.nearDays, onlyIncomplete: false });
+        triggerDownload(`${t}_隔离备份.json`, json, 'application/json;charset=utf-8');
+        ctx.toast(`已导出 ${t} 隔离 JSON`);
+      } catch (err) {
+        showBox($('export-feedback'), 'alert-err', err.message);
+      }
+    };
+
+    $('btn-backup-full').onclick = () => {
+      const json = buildFullBackupJSON({ allItems: ctx.state.items, entityNames: ctx.state.entityNames, sample: ctx.state.sample, baseDate: ctx.state.baseDate, nearDays: ctx.state.nearDays });
+      triggerDownload(`出口单证催补_完整备份_${ctx.state.baseDate}.json`, json, 'application/json;charset=utf-8');
+      ctx.toast('已导出完整多企业 JSON 备份');
+    };
+
+    $('btn-clear-all').onclick = () => {
+      const ents = ctx.getEntityCodes();
+      $('clear-summary').textContent = `当前共有 ${ents.length} 家企业（${ents.join('、') || '无'}）、合计 ${ctx.state.items.length} 条记录。`;
+      $('dlg-clear').showModal();
+    };
+    $('btn-clear-cancel').onclick = () => $('dlg-clear').close();
+    $('btn-clear-confirm').onclick = () => {
+      ctx.pull();
+      ctx.state.items = [];
+      ctx.state.entityNames = {};
+      ctx.state.sample = false;
+      ctx.filters.entity = '';
+      ctx.filters.owner = '';
+      const left = ctx.clearRecovered();
+      const saved = ctx.persistAndRender();
+      $('dlg-clear').close();
+      if (saved) ctx.toast(left ? '台账已清空，但损坏数据的留底没能删除' : '已清空全部本地数据', left);
+    };
+  }
+
+  return { bindAll, openItemDialog, openReturnDialog };
+}
+
+
+/* === src/app.js === */
+// 主界面控制模块：状态管理、localStorage 离线持久化、决策看板与表格渲染
+
+
+
+const $ = (id) => document.getElementById(id);
+
+function createSeedState() {
+  return {
+    sample: true,
+    baseDate: todayYMD(),
+    pinnedOn: '',
+    nearDays: DEFAULT_NEAR_DAYS,
+    entityNames: { ...DEFAULT_ENTITY_NAMES },
+    items: SEED_ITEMS.map((it) => {
+      const shift = (day) => (day ? addDays(day, diffDays(todayYMD(), SEED_DATE)) : '');
+      return normalizeItem({ ...it, dueDate: shift(it.dueDate), actualSubmitDate: shift(it.actualSubmitDate) }, DEFAULT_ENTITY_NAMES);
+    }),
+  };
+}
+
+const RECOVERED_PREFIX = `${STORAGE_KEY}.recovered.`;
+let lastRaw = null;      // 上次读到或写入的原文，用来发现另一个标签页的改动
+let saveLocked = false;  // 读不懂的旧数据没能留底时，不许覆盖它
+
+function recoveredKeys() {
+  try {
+    return Object.keys(localStorage).filter((k) => k.startsWith(RECOVERED_PREFIX)).sort();
+  } catch {
+    return [];
+  }
+}
+
+function keepRecovered(raw) {
+  try {
+    if (recoveredKeys().some((k) => localStorage.getItem(k) === raw)) return true;
+    localStorage.setItem(RECOVERED_PREFIX + new Date().toISOString(), raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearRecovered() {
+  try { recoveredKeys().forEach((k) => localStorage.removeItem(k)); } catch { /* 下面按剩余数量判断 */ }
+  if (recoveredKeys().length) return true;
+  saveLocked = false;
+  return false;
+}
+
+function parseState(raw) {
+  const parsed = JSON.parse(raw);
+  if (!parsed || parsed.version !== SCHEMA_VERSION || !Array.isArray(parsed.items)) throw new Error('unsupported');
+  const entityNames = {};
+  Object.entries(parsed.entityNames && typeof parsed.entityNames === 'object' ? parsed.entityNames : {})
+    .forEach(([code, name]) => { entityNames[normalizeCode(code)] = normalizeText(name); });
+  const good = parsed.items.filter((it) => it && typeof it === 'object' && validateItem(it).valid);
+  // 手选的基准日只在当天有效，隔天打开回到当天，免得逾期天数算错。
+  const pinned = parsed.pinnedOn === todayYMD() && isValidYMD(parsed.baseDate);
+  const near = Number(parsed.nearDays);
+  return {
+    dropped: parsed.items.length - good.length,
+    state: {
+      sample: parsed.sample === true,
+      baseDate: pinned ? parsed.baseDate : todayYMD(),
+      pinnedOn: pinned ? parsed.pinnedOn : '',
+      nearDays: Number.isFinite(near) ? Math.max(0, Math.min(60, Math.floor(near))) : DEFAULT_NEAR_DAYS,
+      entityNames,
+      items: good.map((it) => normalizeItem(it, entityNames)),
+    },
+  };
+}
+
+function loadState() {
+  let raw;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return { state: createSeedState(), notice: '浏览器不允许本机存储，关闭页面后不保留记录' };
+  }
+  lastRaw = raw;
+  if (!raw) return { state: createSeedState(), notice: '已载入两家虚构企业的样例' };
+  try {
+    const { state: next, dropped } = parseState(raw);
+    if (!dropped) return { state: next, notice: `已从本机浏览器恢复 ${next.items.length} 条记录` };
+    saveLocked = !keepRecovered(raw);
+    return { state: next, notice: `有 ${dropped} 条记录读不出来，已恢复其余 ${next.items.length} 条` };
+  } catch {
+    saveLocked = !keepRecovered(raw);
+    return { state: { ...createSeedState(), sample: false, entityNames: {}, items: [] }, notice: '本机旧数据读不出来，没有覆盖它' };
+  }
+}
+
+const loaded = loadState();
+const state = loaded.state;
+const filters = { tab: 'all', entity: '', owner: '', search: '' };
+let toastTimer = null;
+
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = `toast show${isErr ? ' err' : ''}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
+}
+
+function saveState() {
+  if (saveLocked) {
+    $('storage-status').textContent = '未保存：请先下载旧数据原文，再清空';
+    toast('旧数据没能留底，为免覆盖，本次改动没有保存', true);
+    return false;
+  }
+  try {
+    const payload = {
+      version: SCHEMA_VERSION,
+      savedAt: new Date().toISOString(),
+      sample: state.sample,
+      baseDate: state.baseDate,
+      pinnedOn: state.pinnedOn,
+      nearDays: state.nearDays,
+      entityNames: state.entityNames,
+      items: state.items,
+    };
+    const raw = JSON.stringify(payload);
+    localStorage.setItem(STORAGE_KEY, raw);
+    lastRaw = raw;
+    $('storage-status').textContent = `已自动保存至本机（${state.items.length} 条）`;
+    return true;
+  } catch {
+    $('storage-status').textContent = '本机存储写入失败，请及时导出 JSON 备份';
+    toast('没能存到本机，关闭页面会丢失，请先导出 JSON 备份', true);
+    return false;
+  }
+}
+
+// 另一个标签页改过就先载入它的内容，再继续操作，避免互相覆盖。返回是否有更新。
+function pull() {
+  let raw;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch { return false; }
+  if (raw === lastRaw || !raw) return false;
+  try {
+    const next = parseState(raw);
+    if (next.dropped) return false;
+    Object.assign(state, next.state);
+    lastRaw = raw;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// 开始记自己的数据时先清掉样例，两者不混在一本台账里。
+function dropSample() {
+  if (!state.sample) return false;
+  Object.assign(state, { sample: false, items: [], entityNames: {} });
+  filters.entity = ''; filters.owner = '';
+  return true;
+}
+
+function renderNotices() {
+  $('sample-note').hidden = !state.sample;
+  const kept = recoveredKeys().length > 0 || saveLocked;
+  $('recovered-note').hidden = !kept;
+}
+
+function getEntityCodes() {
+  return [...new Set(state.items.map((it) => it.entityCode).filter(Boolean))].sort();
+}
+
+function getOwners() {
+  return [...new Set(state.items.map((it) => it.owner).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+}
+
+function syncSelectOptions(selectEl, values, allLabel, labelFn) {
+  const prev = selectEl.value;
+  const opts = [Object.assign(document.createElement('option'), { value: '', textContent: allLabel })];
+  values.forEach((v) => {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = labelFn ? labelFn(v) : v;
+    opts.push(o);
+  });
+  selectEl.replaceChildren(...opts);
+  selectEl.value = values.includes(prev) ? prev : '';
+  return selectEl.value;
+}
+
+function makeBadge(cls, text) {
+  const span = document.createElement('span');
+  span.className = `badge ${cls}`;
+  span.textContent = text;
+  return span;
+}
+
+function renderDashboard(dash) {
+  const c = dash.counts;
+  $('kpi-base-label').textContent = `基准日 ${state.baseDate}`;
+  $('kpi-overdue').textContent = String(c.overdue);
+  $('kpi-today').textContent = String(c.due_today);
+  $('kpi-near').textContent = String(c.near_due);
+  $('kpi-returned').textContent = String(c.returned);
+  $('kpi-missing').textContent = String(c.missing_date);
+  $('kpi-review-batches').textContent = `${dash.pendingBatches.length} 批 · ${c.pending_review} 件`;
+
+  const ownerWrap = $('kpi-owners');
+  if (dash.ownerSummary.length === 0) {
+    ownerWrap.replaceChildren(Object.assign(document.createElement('span'), { className: 'entity-sub', textContent: '全部单证已收齐，无待催责任人' }));
+  } else {
+    ownerWrap.replaceChildren(...dash.ownerSummary.map((entry) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `chip ${entry.overdue > 0 ? 'chip-red' : entry.dueToday + entry.near > 0 ? 'chip-amber' : ''}${filters.owner === entry.owner ? ' active' : ''}`;
+      b.textContent = `${entry.owner} ${entry.total}件${entry.overdue ? ` (逾${entry.overdue})` : ''}`;
+      b.onclick = () => {
+        filters.owner = filters.owner === entry.owner ? '' : entry.owner;
+        $('filter-owner').value = filters.owner;
+        if (filters.tab === 'done') filters.tab = 'all';
+        render();
+      };
+      return b;
+    }));
+  }
+
+  const revWrap = $('kpi-review-list');
+  if (dash.pendingBatches.length === 0) {
+    revWrap.replaceChildren(Object.assign(document.createElement('span'), { className: 'entity-sub', textContent: '暂无已补待复核批次' }));
+  } else {
+    revWrap.replaceChildren(...dash.pendingBatches.map((b) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip ${b.lateCount > 0 ? 'chip-amber' : ''}`;
+      btn.textContent = `${b.entityCode}·${b.batchNo} (${b.count}件${b.lateCount ? '·含迟交' : ''})`;
+      btn.onclick = () => {
+        filters.tab = 'pending_review';
+        filters.entity = b.entityCode;
+        filters.search = b.batchNo;
+        $('filter-entity').value = b.entityCode;
+        $('filter-search').value = b.batchNo;
+        render();
+      };
+      return btn;
+    }));
+  }
+
+  ['overdue', 'near_due', 'pending_review', 'done', 'missing_date', 'upcoming'].forEach((k) => {
+    $(`cnt-${k}`).textContent = String(c[k]);
+  });
+  $('cnt-all').textContent = String(c.total);
+  document.querySelectorAll('.tab').forEach((el) => {
+    const active = el.dataset.tab === filters.tab;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-selected', String(active));
+  });
+}
+
+function renderRows(scopedIndices) {
+  const tbody = $('table-body');
+  if (scopedIndices.length === 0) {
+    tbody.replaceChildren();
+    $('empty-state').hidden = false;
+    return;
+  }
+  $('empty-state').hidden = true;
+
+  const frag = document.createDocumentFragment();
+  scopedIndices.forEach((idx) => {
+    const it = state.items[idx];
+    const cls = classifyItem(it, state.baseDate, state.nearDays);
+    const tr = document.createElement('tr');
+    tr.dataset.rowIndex = String(idx);
+
+    const tdEnt = tr.insertCell();
+    tdEnt.append(
+      Object.assign(document.createElement('span'), { className: 'entity-tag', textContent: it.entityCode }),
+      Object.assign(document.createElement('span'), { className: 'entity-sub', textContent: it.entityName || state.entityNames[it.entityCode] || '—' }),
+    );
+
+    const tdBatch = tr.insertCell();
+    tdBatch.append(Object.assign(document.createElement('span'), { className: 'batch-code', textContent: it.batchNo }));
+
+    const tdMat = tr.insertCell();
+    tdMat.append(Object.assign(document.createElement('div'), { textContent: it.material }));
+    if (it.note) tdMat.append(Object.assign(document.createElement('div'), { className: 'note-line', textContent: it.note }));
+
+    tr.insertCell().textContent = it.owner;
+
+    const tdDue = tr.insertCell();
+    tdDue.textContent = it.dueDate || '未填（缺日期）';
+    if (it.actualSubmitDate) {
+      tdDue.append(Object.assign(document.createElement('div'), { className: 'entity-sub', textContent: `实交 ${it.actualSubmitDate}` }));
+    }
+
+    const tdSub = tr.insertCell();
+    tdSub.append(makeBadge(it.submitStatus === '迟交已补' ? 'b-late' : it.submitStatus === '已提交' ? 'b-done' : 'b-upcoming', it.submitStatus));
+
+    const tdRev = tr.insertCell();
+    tdRev.append(makeBadge(it.reviewStatus === '已通过' ? 'b-done' : it.reviewStatus === '复核退回' ? 'b-return' : 'b-pending_review', it.reviewStatus));
+
+    const tdRes = tr.insertCell();
+    const wrap = document.createElement('div');
+    wrap.style.display = 'flex';
+    wrap.style.flexDirection = 'column';
+    wrap.style.gap = '3px';
+    wrap.style.alignItems = 'flex-start';
+    const badgeLabel = ['overdue', 'pending_review', 'missing_date'].includes(cls.category)
+      ? cls.detailText
+      : `${CATEGORY_META[cls.category].short} · ${cls.detailText}`;
+    wrap.append(makeBadge(`b-${cls.category}`, badgeLabel));
+    if (cls.isPendingReview && cls.isLate && !cls.detailText.includes('迟交')) wrap.append(makeBadge('b-late', '含迟交标记'));
+    tdRes.append(wrap);
+
+    const tdAct = tr.insertCell();
+    const acts = document.createElement('div');
+    acts.className = 'row-actions';
+    if (cls.isUncollected) {
+      const btnSub = document.createElement('button');
+      btnSub.className = 'mini';
+      const lateMark = Boolean(it.dueDate && isValidYMD(it.dueDate) && state.baseDate > it.dueDate);
+      btnSub.textContent = lateMark ? '标迟交已补' : '标已提交';
+      btnSub.onclick = () => {
+        changeRow(() => {
+          it.submitStatus = lateMark ? '迟交已补' : '已提交';
+          it.reviewStatus = '待复核';
+          it.actualSubmitDate = state.baseDate;
+          return `已更新为「${it.submitStatus} · 待复核」，实交日记为 ${state.baseDate}`;
+        });
+      };
+      acts.append(btnSub);
+    }
+    if (cls.isPendingReview) {
+      const btnOk = document.createElement('button');
+      btnOk.className = 'mini primary';
+      btnOk.textContent = '通过';
+      btnOk.onclick = () => {
+        changeRow(() => {
+          it.reviewStatus = '已通过';
+          return `已复核通过：${it.batchNo} ${it.material}`;
+        });
+      };
+      const btnRet = document.createElement('button');
+      btnRet.className = 'mini';
+      btnRet.style.color = '#ae4835';
+      btnRet.textContent = '退回';
+      btnRet.onclick = () => dialogs.openReturnDialog(idx);
+      acts.append(btnOk, btnRet);
+    }
+    const btnEdit = document.createElement('button');
+    btnEdit.className = 'mini';
+    btnEdit.textContent = '编辑';
+    btnEdit.onclick = () => dialogs.openItemDialog(idx);
+    acts.append(btnEdit);
+    tdAct.append(acts);
+    frag.append(tr);
+  });
+  tbody.replaceChildren(frag);
+}
+
+function render() {
+  renderNotices();
+  $('base-date').value = state.baseDate;
+  $('near-days').value = String(state.nearDays);
+
+  filters.entity = syncSelectOptions($('filter-entity'), getEntityCodes(), '全部企业', (c) => state.entityNames[c] ? `${c}（${state.entityNames[c]}）` : c);
+  filters.owner = syncSelectOptions($('filter-owner'), getOwners(), '全部责任人');
+
+  const dash = buildDashboard(state.items, state.baseDate, state.nearDays);
+  renderDashboard(dash);
+
+  const kw = filters.search.trim().toLowerCase();
+  const visible = [];
+  state.items.forEach((it, idx) => {
+    const cls = classifyItem(it, state.baseDate, state.nearDays);
+    if (filters.tab !== 'all' && cls.category !== filters.tab) return;
+    if (filters.entity && it.entityCode !== filters.entity) return;
+    if (filters.owner && it.owner !== filters.owner) return;
+    if (kw) {
+      const hay = `${it.entityCode} ${it.entityName} ${it.batchNo} ${it.material} ${it.owner} ${it.note}`.toLowerCase();
+      if (!hay.includes(kw)) return;
+    }
+    visible.push(idx);
+  });
+  renderRows(visible);
+  $('row-count-note').textContent = `当前显示 ${visible.length} / 总计 ${state.items.length} 条`;
+}
+
+function persistAndRender() {
+  const saved = saveState();
+  render();
+  return saved;
+}
+
+// 行内按钮按位置操作，数据被别处改过时先刷新，请用户再点一次。
+function changeRow(apply) {
+  if (pull()) {
+    render();
+    toast('另一个标签页刚改过数据，已载入最新内容，请再点一次', true);
+    return;
+  }
+  const done = apply();
+  if (persistAndRender()) toast(done);
+}
+
+const dialogs = createDialogControllers({ state, filters, getEntityCodes, persistAndRender, toast, pull, dropSample, clearRecovered });
+dialogs.bindAll();
+
+$('base-date').onchange = (ev) => {
+  if (!isValidYMD(ev.target.value)) { toast('请输入有效基准日（YYYY-MM-DD）', true); ev.target.value = state.baseDate; return; }
+  pull();
+  state.baseDate = $('base-date').value;
+  state.pinnedOn = state.baseDate === todayYMD() ? '' : todayYMD();
+  if (persistAndRender()) toast(state.pinnedOn ? `已按 ${state.baseDate} 重算，明天打开会回到当天` : '已按今天重算');
+};
+$('near-days').onchange = (ev) => {
+  const n = Math.floor(Number(ev.target.value));
+  if (!Number.isFinite(n) || n < 0 || n > 60) { ev.target.value = String(state.nearDays); return; }
+  pull();
+  state.nearDays = n;
+  persistAndRender();
+};
+function backToToday() {
+  pull();
+  state.baseDate = todayYMD();
+  state.pinnedOn = '';
+}
+$('btn-date-reset').onclick = () => { backToToday(); if (persistAndRender()) toast(`已按今天 ${state.baseDate} 重算`); };
+// 页面隔夜没关，回来时换成当天。
+document.addEventListener('visibilitychange', () => {
+  const stale = state.pinnedOn ? state.pinnedOn !== todayYMD() : state.baseDate !== todayYMD();
+  if (!document.hidden && stale) { backToToday(); render(); }
+});
+window.addEventListener('storage', (ev) => {
+  if (ev.key === STORAGE_KEY && pull()) { render(); toast('已载入另一个标签页的改动'); }
+});
+$('btn-recovered').onclick = () => {
+  let text = lastRaw || '';
+  try { text = recoveredKeys().map((k) => localStorage.getItem(k)).join('\n') || text; } catch { /* 用内存里的原文 */ }
+  triggerDownload('出口单证催补_读不出的旧数据.txt', text, 'text/plain;charset=utf-8');
+};
+$('btn-jump-missing').onclick = () => { filters.tab = 'missing_date'; render(); };
+$('btn-restore-seed').onclick = () => {
+  if (!confirm('恢复为两家虚构企业的默认合成样例？当前未备份的修改将被替换。')) return;
+  const fresh = createSeedState();
+  pull();
+  Object.assign(state, fresh);
+  filters.entity = '';
+  filters.owner = '';
+  filters.search = '';
+  $('filter-search').value = '';
+  if (persistAndRender()) toast('已恢复虚构样例（16 条）');
+};
+
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.onclick = () => { filters.tab = btn.dataset.tab; render(); };
+});
+$('filter-entity').onchange = (ev) => { filters.entity = ev.target.value; render(); };
+$('filter-owner').onchange = (ev) => { filters.owner = ev.target.value; render(); };
+$('filter-search').oninput = (ev) => { filters.search = ev.target.value; render(); };
+
+render();
+if (state.sample && !lastRaw) $('storage-status').textContent = '样例未写入本机';
+toast(loaded.notice);
+
+})();
+</script>
+</body>
+</html>

@@ -59,7 +59,7 @@ export const CrosshairOverlay = forwardRef<CrosshairHandle>(function CrosshairOv
         <span>
           V<strong ref={vValRef}>1.43</strong>
         </span>
-        <span style={{ color: 'var(--lcd)' }}>{PORTAL_METRICS.pluginChannels} CH · 0.55s</span>
+        <span style={{ color: 'var(--lcd)' }}>{PORTAL_METRICS.pluginChannels} CH</span>
       </div>
     </div>
   );

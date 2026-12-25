@@ -11,6 +11,8 @@ export const FX_LOCK_NAME = 'dsh-fintax-web-fx-v1';
 export const RESET_STORAGE_KEY = 'dsh-fintax-web-reset-nonce';
 const HISTORY_STORAGE_KEY = 'dsh-fintax-web-history-v4';
 const FX_STORAGE_KEY = 'dsh-fintax-web-fx-v1';
+// 工作台界面自己写的两个键（核对勾选、查出处同意），清空本机数据时要一并清掉。
+const UI_STORAGE_KEYS = ['dsh_fintax_resolved_issues_v1', 'dsh_fintax_net_consent_v1'];
 const PROBE_STORAGE_KEY = '__dsh_fintax_storage_probe__';
 const IDB_NAME = 'dsh-fintax-web-db';
 const IDB_VERSION = 1;
@@ -333,6 +335,13 @@ export async function forceClearBrowserStorage() {
     memoryFx = {};
   } catch (err) {
     failures.push(`fx: ${err?.message || 'failed'}`);
+  }
+  for (const key of UI_STORAGE_KEYS) {
+    try {
+      removeKeyStrict(storage, key);
+    } catch (err) {
+      failures.push(`ui: ${err?.message || 'failed'}`);
+    }
   }
   try {
     const db = await openHistoryDb();

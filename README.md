@@ -1,4 +1,4 @@
-# FINTAX Portal — `dsh-fintax` 交互式演示与文档门户
+# FinTax 免费工具箱与 `dsh-fintax` 插件介绍
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DSH Plugin](https://img.shields.io/badge/Plugin-dsh--fintax-4fc3f7)](https://github.com/fleekelon/dsh-fintax)
@@ -7,13 +7,16 @@
 > 🧩 **核心插件仓库**：https://github.com/fleekelon/dsh-fintax  
 > 📦 **npm 包地址**：https://www.npmjs.com/package/dsh-fintax
 
-面向开源插件 [`dsh-fintax`](https://github.com/fleekelon/dsh-fintax)（DeepSeek Harness 跨境财税工作台）的 **WebGL2 3D 空间精密仪表风交互门户**，使用 Vite + TypeScript + React 构建并部署于 GitHub Pages。
+首页是跨境电商免费工具箱：查账单、算报价、催资料，免费，不用登录，账单只在本机处理。`plugin.html` 介绍开源插件 [`dsh-fintax`](https://github.com/fleekelon/dsh-fintax)。使用 Vite + TypeScript + React 构建。
 
-## 核心模块
-- **全屏 WebGL2 64 格实景矩阵**：实时展示插件工作台截图、系统架构图与政策对照卡片。
-- **光学折射 120 刻度交互圆盘**：串联离线账单初筛、确定性算税引擎、知识库引证与双轨核对流程，支持实时 3D 阵型切换与时间轴浏览。
-- **交互式 FinTax 试算预览台**：直接在浏览器中拖动参数体验一般纳税人 500 万阈值、核定小微临界点与月度四层口径差额桥接。
-- **插件安装指引与隐私声明**：提供 `dsh plugin --profile desktop add dsh-fintax` 一键复制命令与独立《合规边界与离线隐私声明》说明。
+## 页面
+| 地址 | 内容 |
+| --- | --- |
+| `index.html` | 工具箱首页，六个工具 |
+| `plugin.html` | 关于插件：功能、试算、安装命令、隐私说明 |
+| `workbench.html` | 账单工作台原版，支持断网刷新 |
+
+工具的地址、测试和数据边界见 [TOOLBOX.md](TOOLBOX.md)。
 
 ## 本地运行
 ```bash

@@ -240,6 +240,18 @@ const xlsxRes = await call('/parse', {
 assert.equal(xlsxRes.ok, true);
 assert.equal(xlsxRes.summaries[0].platform, 'Shopify');
 
+// 同一份账单选两次只计一次；空文件不拖垮整批。两种情况都不能归档。
+const octFile = (name) => ({ name, dataBase64: Buffer.from(octShopify, 'utf8').toString('base64') });
+const batchBody = (files) => ({ method: 'POST', body: JSON.stringify({ platform: 'auto', fxRates: { EUR: '7.85' }, fxConfirmed: true, files, reportFormat: 'data' }) });
+const single = await call('/parse', batchBody([octFile('a.csv')]));
+const repeated = await call('/parse', batchBody([octFile('a.csv'), octFile('b.csv'), { name: 'c.csv', dataBase64: '' }]));
+assert.equal(repeated.summaries.length, single.summaries.length);
+assert.equal(repeated.consolidated.totals.grossCny, single.consolidated.totals.grossCny);
+assert.deepEqual(repeated.coverage.files.map((f) => f.code), [undefined, 'DUPLICATE_FILE', 'EMPTY_FILE']);
+assert.equal(repeated.coverage.files[1].duplicateOf, 1);
+assert.equal(repeated.archiveToken, undefined);
+await assert.rejects(() => call('/parse', batchBody([{ name: 'c.csv', dataBase64: '' }])), (err) => err.data?.coverage?.files?.[0]?.code === 'EMPTY_FILE');
+
 // 16 concurrent archive saves across distinct stores (P0-5 atomicity regression)
 await call('/browser/clear-local', { method: 'POST', body: '{}' });
 const tokens16 = [];
@@ -468,7 +480,7 @@ assert.ok(imaZh.message.includes(expectedDocs) && !imaZh.message.includes('279')
 assert.ok(imaEn.message.includes(expectedDocs) && /Browser Local-First/.test(imaEn.message), `IMA en message must be localized & use ${expectedDocs}`);
 
 const distDir = path.join(portalRoot, 'dist');
-for (const f of ['index.html', 'workbench.html', 'sw-workbench.js']) {
+for (const f of ['index.html', 'plugin.html', 'workbench.html', 'sw-workbench.js']) {
   const full = path.join(distDir, f);
   assert.ok(fs.existsSync(full), `Missing dist/${f}`);
   const txt = fs.readFileSync(full, 'utf8');

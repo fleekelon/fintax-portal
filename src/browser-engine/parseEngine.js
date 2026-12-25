@@ -5,6 +5,7 @@ import { base64ToUint8Array } from '../vendor/fintax/lib/bytes_compat.js'
 import { randomUUID } from '../vendor/fintax/lib/crypto_pure.js'
 import { VERSION } from '../vendor/fintax/lib/version.js'
 import { DEMOS, PLATFORMS, buildArchiveKpis, getArchiveMonth } from '../vendor/fintax/lib/archive_kpis.js'
+import { CENT_STEP, absBig } from '../vendor/fintax/lib/statement_shared.js'
 import { StatementInputError, createStatementBudget, parseDemoStatements, parseStatementBuffer } from '../vendor/fintax/lib/statement_core.js'
 import {
   buildConsolidatedReconcile,
@@ -96,6 +97,7 @@ export function executeParse(body = {}) {
     }
     const budget = createStatementBudget()
     let totalBytes = 0
+    const seen = []
     for (const [index, file] of body.files.entries()) {
       const fileIndex = index + 1
       const name = typeof file?.name === 'string' ? file.name.trim() : ''
@@ -105,6 +107,8 @@ export function executeParse(body = {}) {
       let bytes
       if (file?.bytes instanceof Uint8Array) {
         bytes = file.bytes
+      } else if (file?.dataBase64 === '') {
+        bytes = new Uint8Array(0)
       } else if (typeof file?.dataBase64 === 'string' && file.dataBase64.length > 0) {
         try {
           bytes = base64ToUint8Array(file.dataBase64)
@@ -118,6 +122,17 @@ export function executeParse(body = {}) {
       if (totalBytes > MAX_UPLOAD_BYTES) {
         throw makeHttpError(413, 'FILE_BYTES_LIMIT', '账单文件合计最多 20 MiB，请拆分上传。')
       }
+      if (!bytes.length) {
+        coverage.files.push({ fileIndex, status: 'rejected', code: 'EMPTY_FILE', diagnostics: [] })
+        continue
+      }
+      // 同一份账单选了两次会让合计翻倍，内容逐字节相同的只算一次。
+      const twin = seen.find((item) => item.bytes.length === bytes.length && item.bytes.every((value, at) => value === bytes[at]))
+      if (twin) {
+        coverage.files.push({ fileIndex, status: 'rejected', code: 'DUPLICATE_FILE', duplicateOf: twin.fileIndex, diagnostics: [] })
+        continue
+      }
+      seen.push({ fileIndex, bytes })
       try {
         const parsed = parseStatementBuffer(bytes, name, platform, budget)
         const diagnostics = parsed.flatMap((item) => item.parseDiagnostics ?? [])
@@ -157,12 +172,18 @@ export function executeParse(body = {}) {
     archiveMonth,
   })
 
+  const hasArchiveIntegrityError = summaries.some((s) =>
+    (typeof s?.horizontalDiffTotal === 'bigint' && absBig(s.horizontalDiffTotal) >= CENT_STEP) ||
+    (typeof s?.customerRefund === 'bigint' && s.customerRefund < 0n) ||
+    (Array.isArray(s?.anomalies) && s.anomalies.some((a) => a?.severity === 'P0-阻断' && String(a?.category || '').includes('水平守恒校验失败'))),
+  )
   const fxConfirmationNeeded = Boolean(summaries.some((s) => s.role !== 'bank_receipt' && s.currency !== 'CNY') && !body.fxConfirmed && !consolidated?.mixedCurrencySheets?.length)
   let archiveBlockReason
   let archiveToken
   if (demo) archiveBlockReason = '示例仅供预览。'
   else if (!coverage.complete) archiveBlockReason = '请核对未解析账单或工作表后重新导入。'
   else if (consolidated.mixedCurrencySheets?.length) archiveBlockReason = '账单混有多个币种，请按币种拆分后重新导入再归档。'
+  else if (hasArchiveIntegrityError) archiveBlockReason = '账单存在行内金额守恒校验失败或异常负退款，请先核对原始账单后再归档。'
   else if (!consolidated.ready || fxConfirmationNeeded) archiveBlockReason = '请核对账单币种并确认所用汇率。'
   else if (!archiveMonth) archiveBlockReason = '请按可识别的单一账期分别导入归档。'
   else {

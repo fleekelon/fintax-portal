@@ -171,6 +171,11 @@ function createWorkerClient(workerFactory) {
       if (signal?.aborted) throw signal.reason || new Error('操作已取消')
       if (!canUseWorker) {
         const engine = await import('./parseEngine.js')
+        // 主线程解析会占住页面，先让出一次，好让进度提示画出来。
+        if (action === 'parse' || action === 'export') {
+          await new Promise((resolve) => setTimeout(resolve, 40))
+          if (signal?.aborted) throw signal.reason || new Error('操作已取消')
+        }
         if (action === 'ping') return { ok: true, ready: true }
         if (action === 'parse') return engine.executeParse(payload)
         if (action === 'export') return engine.executeExportFromCache(payload)

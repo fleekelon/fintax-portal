@@ -12,7 +12,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        plugin: resolve(__dirname, 'plugin.html'),
         workbench: resolve(__dirname, 'workbench.html'),
+        ...Object.fromEntries(
+          ['tools', 'pricing', 'rebate', 'eu-cost', 'workbench', 'reconcile', 'documents']
+            .map((route) => [`tool-${route}`, resolve(__dirname, route, 'index.html')]),
+        ),
       },
       output: {
         manualChunks(id) {

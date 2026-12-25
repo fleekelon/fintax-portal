@@ -29,12 +29,12 @@ function syncFile(relPath, transform) {
   }
 }
 
-// 1. Sync index.html SEO meta description from PORTAL_METRICS
-const expectedDesc = `dsh-fintax 0 Token 离线跨境财税工作台 × 腾讯 IMA 跨境电商财税合规知识库（${metrics.imaTotalDocs} 条资料 / ${metrics.imaWorkbooks} 本零漂移联动 Excel / ${metrics.imaFormulas} 公式）`;
-syncFile('index.html', (html) => {
+// 1. Sync plugin.html SEO meta description from PORTAL_METRICS
+const expectedDesc = `dsh-fintax 是免费开源的跨境电商对账插件：支持 ${metrics.pluginPlatforms} 个销售平台、${metrics.pluginWallets} 个收款通道和国内银行回单，账单只在自己电脑上处理。配套知识库 ${metrics.imaTotalDocs} 条内容、${metrics.imaWorkbooks} 本 Excel 底稿。`;
+syncFile('plugin.html', (html) => {
   const re = /(<meta\s+name="description"\s+content=")([^"]*)("\s*\/>)/m;
   if (!re.test(html)) {
-    throw new Error('Could not locate <meta name="description"> in index.html');
+    throw new Error('Could not locate <meta name="description"> in plugin.html');
   }
   return html.replace(re, `$1${expectedDesc}$3`);
 });

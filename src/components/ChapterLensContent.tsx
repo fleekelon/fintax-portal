@@ -63,7 +63,7 @@ export function ChapterLensContent({
             <strong>{lang === 'zh' ? '① 平台放款' : '① Platform Payout'}</strong>
             <small>
               {lang === 'zh'
-                ? `${PORTAL_METRICS.pluginPlatforms} 大平台/收单`
+                ? `${PORTAL_METRICS.pluginPlatforms} 个平台`
                 : `${PORTAL_METRICS.pluginPlatforms} Platforms / Gateways`}
             </small>
           </div>
@@ -71,13 +71,13 @@ export function ChapterLensContent({
             <strong>{lang === 'zh' ? '② 结汇入账' : '② FX Settlement'}</strong>
             <small>
               {lang === 'zh'
-                ? `${PORTAL_METRICS.pluginWallets} 大通道防重`
+                ? `${PORTAL_METRICS.pluginWallets} 个收款通道`
                 : `${PORTAL_METRICS.pluginWallets} Wallets De-duped`}
             </small>
           </div>
           <div className="stage-box" style={{ borderColor: 'var(--accent)' }}>
-            <strong>{lang === 'zh' ? '③ 银行回单核销' : '③ Stage 3 Receipt'}</strong>
-            <small>{lang === 'zh' ? 'Stage 3 · 5 键核销' : '5-Key Bank Match'}</small>
+            <strong>{lang === 'zh' ? '③ 银行回单' : '③ Bank Receipt'}</strong>
+            <small>{lang === 'zh' ? '逐笔比对 5 项' : '5-Key Bank Match'}</small>
           </div>
         </div>
 
@@ -129,9 +129,6 @@ export function ChapterLensContent({
           ))}
         </div>
         <div className="scenario-detail">
-          <strong style={{ color: 'var(--accent)', fontFamily: 'var(--f-mono)', marginRight: '6px' }}>
-            [{current.formation.toUpperCase()}]
-          </strong>
           {lang === 'zh' ? current.summary : current.enSummary}
         </div>
       </div>
@@ -161,7 +158,7 @@ export function ChapterLensContent({
           <div className="policy-box-meta">
             {lang === 'zh' ? m.workbook : m.enWorkbook} · {lang === 'zh' ? m.impact : m.enImpact}
           </div>
-          <div className="policy-box-desc">{lang === 'zh' ? m.detail : m.enDetail}</div>
+          <div className="policy-box-desc" data-lenis-prevent>{lang === 'zh' ? m.detail : m.enDetail}</div>
         </div>
 
         <input
@@ -182,27 +179,27 @@ export function ChapterLensContent({
     <div className="lens-widget-card">
       <div className="tier-grid">
         <div className="tier-col">
-          <strong>{lang === 'zh' ? 'dsh-fintax 开源插件' : 'dsh-fintax Open-Source Plugin'}</strong>
+          <strong>{lang === 'zh' ? '插件，免费' : 'dsh-fintax Open-Source Plugin'}</strong>
           <div>
             {lang === 'zh'
-              ? `MIT 开源免费 · ${PORTAL_METRICS.pluginChannels} 通道与 Stage 3 银行回单核销 · ${PORTAL_METRICS.pluginEngines} 个引擎 · 零推广月结核对单`
-              : `MIT free & open-source · ${PORTAL_METRICS.pluginChannels}-channel & Stage 3 bank receipt audit · ${PORTAL_METRICS.pluginEngines} deterministic engines · Ad-free export`}
+              ? `核对 ${PORTAL_METRICS.pluginChannels} 个通道的账单和银行回单，${PORTAL_METRICS.pluginEngines} 项算税，可以导出月结核对单`
+              : `Checks statements from ${PORTAL_METRICS.pluginChannels} channels against bank receipts, ${PORTAL_METRICS.pluginEngines} tax calculations, month-end sheet export`}
           </div>
         </div>
         <div className="tier-col">
-          <strong>{lang === 'zh' ? 'IMA 免费公开橱窗' : 'IMA Free Preview'}</strong>
+          <strong>{lang === 'zh' ? '知识库，免费区' : 'Knowledge Base, Free'}</strong>
           <div>
             {lang === 'zh'
-              ? `免会员可查 ${PORTAL_METRICS.imaFreePublicGuides} 篇高频排雷问答 · 四层口径速查 · 风险应急入口`
+              ? `${PORTAL_METRICS.imaFreePublicGuides} 篇可以免费看，都是常见问题和开始用的指引`
               : `${PORTAL_METRICS.imaFreePublicGuides} free public guides (no membership needed) · 4-layer bridge quick ref · Risk response SOPs`}
           </div>
         </div>
         <div className="tier-col highlight">
-          <strong>{lang === 'zh' ? 'IMA 完整版知识库' : 'IMA Full Pro KB'}</strong>
+          <strong>{lang === 'zh' ? '知识库，会员' : 'Knowledge Base, Members'}</strong>
           <div>
             {lang === 'zh'
-              ? `${PORTAL_METRICS.imaTotalDocs} 条内容 · ${PORTAL_METRICS.imaWorkbooks} 本零漂移联动 Excel（${PORTAL_METRICS.imaFormulas} 公式）· ${PORTAL_METRICS.imaHsCodes} 税号原件`
-              : `${PORTAL_METRICS.imaTotalDocs} items · ${PORTAL_METRICS.imaWorkbooks} zero-drift linked Excel workbooks (${PORTAL_METRICS.imaFormulas} formulas) · ${PORTAL_METRICS.imaHsCodes} verified HS codes`}
+              ? `${PORTAL_METRICS.imaTotalDocs} 条内容，${PORTAL_METRICS.imaWorkbooks} 本 Excel 底稿，${PORTAL_METRICS.imaHsCodes} 项退税调整税号`
+              : `${PORTAL_METRICS.imaTotalDocs} items · ${PORTAL_METRICS.imaWorkbooks} linked Excel workbooks (${PORTAL_METRICS.imaFormulas} formulas) · ${PORTAL_METRICS.imaHsCodes} verified HS codes`}
           </div>
         </div>
       </div>
@@ -223,7 +220,7 @@ export function ChapterLensContent({
           style={{ padding: '6px 12px', fontSize: '11.5px' }}
           onClick={onOpenQr}
         >
-          <QrCode size={12} /> {lang === 'zh' ? '扫码逛 IMA' : 'IMA QR'}
+          <QrCode size={12} /> {lang === 'zh' ? '扫码看知识库' : 'IMA QR'}
         </button>
         <button
           type="button"
@@ -234,7 +231,7 @@ export function ChapterLensContent({
               'wx',
               LINKS.wechat,
               lang === 'zh'
-                ? '已复制微信号 emjj6666（可备注：解析器定制 / IMA对账）'
+                ? '已复制微信号 emjj6666'
                 : 'WeChat emjj6666 copied'
             )
           }

@@ -178,9 +178,8 @@ function StandaloneWorkbenchApp() {
         <div className="lf-left">
           <a href="./index.html" className="lf-back">
             <ArrowLeft size={13} />
-            {isZh ? '返回官网' : 'Portal'}
+            {isZh ? '免费工具箱' : 'All tools'}
           </a>
-          <span className="lf-brand">FINTAX LOCAL-FIRST</span>
           <span className={pillClass} data-offline-stage={offlineStage}>
             {isOffline ? <WifiOff size={12} /> : <span className="lf-dot" />}
             {pillText}

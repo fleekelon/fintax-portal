@@ -390,8 +390,8 @@ export function App() {
             />
             <p style={{ fontSize: '12.5px', color: 'var(--text2)', lineHeight: 1.6 }}>
               {lang === 'zh'
-                ? `微信 / 腾讯 IMA 扫码直达《跨境电商财税合规｜出口退税与平台数据报送》。免会员可先浏览 ${PORTAL_METRICS.imaFreePublicGuides} 篇免费公开问答橱窗；完整版含 ${PORTAL_METRICS.imaTotalDocs} 条内容与 ${PORTAL_METRICS.imaWorkbooks} 本零漂移联动 Excel。`
-                : `Scan via WeChat or Tencent IMA to open "Cross-Border FinTax Compliance | Export Rebates & Platform Reporting". Browse ${PORTAL_METRICS.imaFreePublicGuides} free public guides with no membership required; the full edition includes ${PORTAL_METRICS.imaTotalDocs} items and ${PORTAL_METRICS.imaWorkbooks} zero-drift linked Excel workbooks.`}
+                ? `用微信或腾讯 IMA 扫码，打开《跨境电商财税合规｜出口退税与平台数据报送》。有 ${PORTAL_METRICS.imaFreePublicGuides} 篇可以免费看；完整版共 ${PORTAL_METRICS.imaTotalDocs} 条内容，含 ${PORTAL_METRICS.imaWorkbooks} 本 Excel 底稿。`
+                : `Scan via WeChat or Tencent IMA to open "Cross-Border FinTax Compliance | Export Rebates & Platform Reporting". Browse ${PORTAL_METRICS.imaFreePublicGuides} free public guides with no membership required; the full edition includes ${PORTAL_METRICS.imaTotalDocs} items and ${PORTAL_METRICS.imaWorkbooks} linked Excel workbooks.`}
             </p>
             <button
               type="button"
@@ -400,12 +400,12 @@ export function App() {
                 copyText(
                   LINKS.wechat,
                   lang === 'zh'
-                    ? '已复制微信 emjj6666（备注：IMA对账 / IMA退税 / 解析器定制）'
+                    ? '已复制微信号 emjj6666'
                     : 'Copied WeChat ID: emjj6666 (Note: IMA Audit / Rebate / Custom Parser)'
                 )
               }
             >
-              {lang === 'zh' ? `复制主理人微信 ${LINKS.wechat}` : `Copy Curator WeChat ${LINKS.wechat}`}
+              {lang === 'zh' ? `复制微信号 ${LINKS.wechat}` : `Copy Curator WeChat ${LINKS.wechat}`}
             </button>
           </div>
         </div>
